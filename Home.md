@@ -1,1 +1,1 @@
-Welcome to the TouchScript wiki!
+[Architectural Decisions](https://github.com/InteractiveLab/TouchScript/wiki/Architectural-Decisions)
