@@ -9,12 +9,12 @@ Mostly following [MSDN C# guidelines](http://msdn.microsoft.com/en-us/library/ms
 * Private/protected methods, properties, fields: **lowerCamelCase** (no damn prefixes),
 * Static readonly/const fields: **ALL_UPPER**.
 
-# Formatting
+## Formatting
 * 4 spaces instead of tabs,
 * Curly braces mostly must be on the next line,
 * No space between method names and braces in method calls.
 
-# Class layout
+## Class layout
 Class layout should follow the following structure for consistency:
 
     #region Constants
