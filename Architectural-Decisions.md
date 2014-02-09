@@ -1,5 +1,4 @@
 ## Disclaimer
-![](images/dvfu.jpg)
 This page is a collection of thoughts why things are implemented this way but not another way. It's for fellow developers to read before trying to "fix" something which actually was not broken in the first place. But was made this way for a reason.
 
 Basically, this page is for **valyard** because he keeps forgetting stuff.
