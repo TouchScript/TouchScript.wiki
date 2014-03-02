@@ -48,6 +48,7 @@ _Want to ask a question about TouchScript? Use the official Unity Forum thread._
  - [Main ideas behind TouchScript](Main-Ideas-Behind-TouchScript)
  - [Versions](Versions)
  - [Input sources](Input-Sources)
+ - [Touch layers](Layers)
  - [Gestures](Gestures)
  - [Tutorials](Tutorials)
  - [Version history](Version-History)
