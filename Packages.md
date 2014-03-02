@@ -22,7 +22,7 @@ _Version of the library to work with touch input in Windows 8._
  - **TouchScript.TUIO.unitypackage**  
 _Version of the library to use with TUIO-enabled touch input._
  - **Scaleform.unitypackage**  
-_Scripts to work with Scaleform and Flash version of TouchScript. [Read more about Scaleform support](https://github.com/InteractiveLab/TouchScript/wiki/Getting-Started)._
+_Scripts to work with Scaleform and Flash version of TouchScript. [Read more about Scaleform support](Scaleform)._
 
 ## Examples packages
 You can find examples packages in **Examples** folder. Every package listed above has a corresponding examples package which is ready to run on a device.
