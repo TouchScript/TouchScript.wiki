@@ -61,6 +61,6 @@ You can contribute in several ways:
 - **Write tutorials** — if you are not a developer or are not experienced enough to read TouchScript's code, you can still help by updating the docs and writing tutorials. Because good documentation is what makes an open source project alive;
 - **Test it on devices** — TouchScript can be used on various devices but we don't have all of them nor we have time to test the library everywhere, so we would be really glad if you could run examples or test your project using TouchScript on devices you have.
 
-Before submitting code please read [Code Conventions](Code-Conventions).
+If you want to contribute to TouchScript please read [this document](How-to-Contribute).
 
 [Architectural Decisions](Architectural-Decisions)  
