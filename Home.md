@@ -25,17 +25,17 @@
 The library comes in several packages to use on different devices.  
 Every package has an accompanying example package which contains example scenes you might want to check to get a better understanding of how TouchScript works.
 
- - [Packages](https://github.com/InteractiveLab/TouchScript/wiki/Packages)  
+ - [Packages](Packages)  
 _Find out what all these packages mean._
- - [Getting Started](https://github.com/InteractiveLab/TouchScript/wiki/Getting-Started)  
+ - [Getting Started](Getting-Started)  
 _See what you need to do to start using TouchScript in your Unity project._
- - [Tutorials](https://github.com/InteractiveLab/TouchScript/wiki/Tutorials)  
+ - [Tutorials](Tutorials)  
 _Learn how to use TouchScript and its various features._
 
 ## Need help?
-> If you got a problem using TouchScript or running examples please check the [FAQ](https://github.com/InteractiveLab/TouchScript/wiki/FAQ) before submitting issues.
+> If you got a problem using TouchScript or running examples please check the [FAQ](FAQ) before submitting issues.
 
- - [FAQ](https://github.com/InteractiveLab/TouchScript/wiki/FAQ)  
+ - [FAQ](FAQ)  
 _Some of the questions have been already asked multiple times. Check if yours is in the list._
  - [Issues](https://github.com/InteractiveLab/TouchScript/issues)  
 _Found a bug? Got a feature request? Feel free to post it in Issues._
@@ -50,6 +50,6 @@ You can contribute in several ways:
 - **Write tutorials** — if you are not a developer or are not experienced enough to read TouchScript's code, you can still help by updating the docs and writing tutorials. Because good documentation is what makes an open source project alive;
 - **Test it on devices** — TouchScript can be used on various devices but we don't have all of them nor we have time to test the library everywhere, so we would be really glad if you could run examples or test your project using TouchScript on devices you have.
 
-Before submitting code please read [Code Conventions](https://github.com/InteractiveLab/TouchScript/wiki/Code-Conventions).
+Before submitting code please read [Code Conventions](Code-Conventions).
 
-[Architectural Decisions](https://github.com/InteractiveLab/TouchScript/wiki/Architectural-Decisions)  
+[Architectural Decisions](Architectural-Decisions)  
