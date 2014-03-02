@@ -47,6 +47,7 @@ _Want to ask a question about TouchScript? Use the official Unity Forum thread._
  - [Input sources](Input-Sources)
  - [Gestures](Gestures)
  - [Tutorials](Tutorials)
+ - [Version history](Version-History)
 
 ## How to contribute?
 **TouchScript** is an open source project, like all the other open source projects out there it needs your support!  
