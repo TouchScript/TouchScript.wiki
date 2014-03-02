@@ -42,6 +42,12 @@ _Found a bug? Got a feature request? Feel free to post it in Issues._
  - [Unity Forum Thread](http://forum.unity3d.com/threads/172955-TouchScript-%97-multi-touch-library-for-Unity-RELEASED)  
 _Want to ask a question about TouchScript? Use the official Unity Forum thread._
 
+## TOC
+ - [Main ideas behind TouchScript](Main-Ideas-Behind-TouchScript)
+ - [Input sources](Input-Sources)
+ - [Gestures](Gestures)
+ - [Tutorials](Tutorials)
+
 ## How to contribute?
 **TouchScript** is an open source project, like all the other open source projects out there it needs your support!  
 You can contribute in several ways:
