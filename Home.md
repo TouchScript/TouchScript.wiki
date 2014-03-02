@@ -5,9 +5,9 @@
 **TouchScript** is much more than a handful of routines to receive touch events from different sources. Inspired by iOS, TouchScript makes handling complex gesture interactions on large touch surfaces much easier. Unity and Flash implementations are developed to work together in Scaleform environment.
 
 **TouchScript** was developed by Valentin Simonov at [Interactive Lab](http://interactivelab.ru) to:
- - Provide a reliable way to code multitouch interfaces on large touch surfaces.
+ - Provide a reliable way to code multitouch interfaces on various devices.
+ - Unify different input methods.
  - Handle complex interactions between gestures.
- - Support different input methods.
  - Take into account differences between a large touch surface and an iPad.
 
 ## Features
