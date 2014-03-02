@@ -1,0 +1,1 @@
+Before submitting code please read [Code Conventions](Code-Conventions).
