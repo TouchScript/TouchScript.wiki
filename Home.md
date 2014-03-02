@@ -31,7 +31,7 @@ _Find out what all these packages mean._
 _See what you need to do to start using TouchScript in your Unity project._
  - [Tutorials](Tutorials)  
 _Learn how to use TouchScript and its various features._
- - [Building from Sources](How-to-Contribute)
+ - [Building from Sources](How-to-Contribute)  
 _If you prefer to build everything from sources or you want to modify the library, you can read here about it._
 
 ## Need help?
