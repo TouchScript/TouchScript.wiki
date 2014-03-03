@@ -33,6 +33,12 @@ On OS X they should be here: _/Applications/Unity/Unity.app/Contents/Frameworks/
 
 The main Visual Studio solution is called **TouchScript.sln** and resides in the project's root. To build TouchScript you can either use this solution or _build script_ at _UnityPackages/build.sh_ which also copies examples from _UnityPackages/TouchScript_ project.
 
+## How does TouchScript Work?
+If you want to know how TouchScript internals work we got several documents just for you:
+- [Main Ideas Behind TouchScript](Main-Ideas-Behind-TouchScript),
+- [Architectural Decisions](Architectural-Decisions),
+- [The Journey of a Touch Point](The-Journey-of-a-Touch-Point).
+
 ## How to Contribute?
 **TouchScript** is an open source project, like all the other open source projects out there it needs your support!  
 You can contribute in several ways:
