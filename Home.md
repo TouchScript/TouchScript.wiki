@@ -1,6 +1,7 @@
 ![](https://raw.github.com/wiki/InteractiveLab/TouchScript/images/dvfu.jpg)
 
 ## TouchScript — multitouch library for Unity
+> Warning! [Please read before upgrading](Upgrading).
 
 **TouchScript** is much more than a handful of routines to receive touch events from different sources. Inspired by iOS, TouchScript makes handling complex gesture interactions on large touch surfaces much easier. Unity and Flash implementations are developed to work together in Scaleform environment.
 
@@ -30,6 +31,8 @@ Every package has an accompanying example package which contains example scenes 
 _Find out what all these packages mean._
  - [Getting Started](Getting-Started)  
 _See what you need to do to start using TouchScript in your Unity project._
+ - [Upgrading Guide](Upgrading)  
+_Please read this document if you are upgrading from an earlier version of TouchScript._
  - [Tutorials](Tutorials)  
 _Learn how to use TouchScript and its various features._
  - [Building from Sources](How-to-Contribute)  
