@@ -14,11 +14,12 @@
  - Easy and intuitive API.
  - Works on PC (Windows 7 and Windows 8), Mac, iOS, Android and Windows RT.
  - Doesn't require Unity Pro.
- - Supported input sources: TUIO, mouse, mobile (iOS, Android, WinRT) and native Windows touch.
+ - Supports UnityScript _(starting from version 5)_.
+ - Supports various input sources: TUIO, mouse, mobile (iOS, Android, WinRT) and native Windows touch.
  - **Manages simultaneous gesture recognition within scene hierarchy (inspired by iOS).**
  - Groups touch points into clusters on big touch surfaces.
  - Comes with many commonly used gestures. Easy to write custom ones.
- - Easy to test multitouch gestures without actual multitouch device using built-in second touch simulator (activated with Alt+click), [TUIOPad on iOS](https://itunes.apple.com/us/app/tuiopad/id412446962) or [TUIODroid on Android](https://play.google.com/store/apps/details?id=tuioDroid.impl&hl=en").
+ - Easy to test multitouch gestures without actual multitouch device using built-in second touch simulator (activated with ALT+CLICK), [TUIOPad on iOS](https://itunes.apple.com/us/app/tuiopad/id412446962) or [TUIODroid on Android](https://play.google.com/store/apps/details?id=tuioDroid.impl&hl=en").
  - **It's free and open-source. Licensed under MIT license.**
 
 ## Getting started
