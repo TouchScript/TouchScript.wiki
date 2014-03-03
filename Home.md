@@ -53,7 +53,7 @@ _Want to ask a question about TouchScript? Use the official Unity Forum thread._
  - [Touch layers](Layers)
  - [Gestures](Gestures)
  - [Tutorials](Tutorials)
- - [Architectural Decisions](Architectural-Decisions)  
+ - [How to Contribute](How-to-Contribute)  
  - [Version history](Version-History)
 
 ## How to contribute?
