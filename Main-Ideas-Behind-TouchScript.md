@@ -23,7 +23,9 @@ How to make these pan and scale gestures work together? Should a panel move if I
 
 This is especially relevant to large touch surfaces because many people can interact with them simultaneously.
 
-If you want to know more about how gesture recognition works in TouchScript (_especially if you want to contribute to the project_) please read this document: [The Journey of a Touch Point](The-Journey-of-a-Touch-Point).
+If you want to know more about how gesture recognition works in TouchScript (_especially if you want to contribute to the project_) please read the following sections: 
+- [Gestures](Gestures),
+- [The Journey of a Touch Point](The-Journey-of-a-Touch-Point).
 
 ##Small and large touch devices
 Touch interfaces must take into account how big target touch surface is. Interfaces on an iPad and a 23" touch monitor must be different. Not mentioning a 6 meters wide multitouch wall vs. an iPhone.
