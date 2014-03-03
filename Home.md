@@ -53,6 +53,7 @@ _Want to ask a question about TouchScript? Use the official Unity Forum thread._
  - [Touch layers](Layers)
  - [Gestures](Gestures)
  - [Tutorials](Tutorials)
+ - [Architectural Decisions](Architectural-Decisions)  
  - [Version history](Version-History)
 
 ## How to contribute?
@@ -64,5 +65,3 @@ You can contribute in several ways:
 - **Test it on devices** — TouchScript can be used on various devices but we don't have all of them nor we have time to test the library everywhere, so we would be really glad if you could run examples or test your project using TouchScript on devices you have.
 
 If you want to contribute to TouchScript please read [this document](How-to-Contribute).
-
-[Architectural Decisions](Architectural-Decisions)  
