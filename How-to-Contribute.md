@@ -1,3 +1,5 @@
+> Warning, this page is about TouchScript version 5.
+
 Hi.  
 We are glad that you decided to contribute to **TouchScript**.  
 Even if you are here just to build the library from sources, it's always the first step to a pull request!
