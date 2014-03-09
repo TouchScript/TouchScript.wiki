@@ -1,0 +1,1 @@
+**MobileInput** encapsulates Unity's built-in ```Input.Touches``` and should be used on mobile platforms. 
