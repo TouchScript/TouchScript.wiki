@@ -2,7 +2,7 @@ This section describes how a touch originated at user's finger gets to a gesture
 
 ![](https://raw.github.com/wiki/InteractiveLab/TouchScript/images/The-Journey-of-a-Touch-Point/1.png)
 
-First, a touch comes to an [Input Source](Input-Sources). It doesn't matter what touch-enabled device is used, it might be [mouse](Mouse-Input) or a fake touch generating script. All input sources have [CoordinatesRemapper](Remapping-Coordinates-From-an-Input-Source) property which may contain an instance of [ICoordinatesRemapper](Remapping-Coordinates-From-an-Input-Source). In this case all touch points go through it before getting to [TouchManager](Touch Manager).
+First, a touch comes to an [Input Source](Input-Sources). It doesn't matter what touch-enabled device is used, it might be [mouse](MouseInput) or a fake touch generating script. All input sources have [CoordinatesRemapper](Remapping-Coordinates-From-an-Input-Source) property which may contain an instance of [ICoordinatesRemapper](Remapping-Coordinates-From-an-Input-Source). In this case all touch points go through it before getting to [TouchManager](Touch Manager).
 
 > Remappers are used when an input device isn't aligned to the screen correctly.  
 > It might be necessary to rotate or scale data to match the screen.
