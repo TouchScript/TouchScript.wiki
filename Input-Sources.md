@@ -6,6 +6,8 @@ Right now the library includes the following input sources:
 - [TUIOInput](TUIOInput) — listens to an UDP socket for TUIO messages from network,
 - [Win7TouchInput](Windows-Inputs) and [Win8TouchInput](Windows-Inputs) — implement Windows native touch support.
 
+If at the start of a game there're no input sources in the scene, [MouseInput](MouseInput) is created by default.
+
 ## Adding an new input source
 If you want to route touches from any external source or you have any other idea how to create touches, you should implement a new **Input Source**. This way you can be sure that all other components of TouchScript will work with your touches the same way as they work with all other input sources.
 
