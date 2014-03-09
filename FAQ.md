@@ -1,8 +1,8 @@
 > Warning, this page is about TouchScript version 5.
 
-1. [Something doesn't work](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-something-doesnt-work)
-2. [Touch input](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#touch-input)
-3. [Working with gestures](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#working-with-gestures)
+1. [Something doesn't work](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-1-something-doesnt-work)
+2. [Touch input](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-2-touch-input)
+3. [Working with gestures](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-3-working-with-gestures)
 
 ## 1. Something doesn't work
 #### 1. Build fails in Unity Free or when current build target is set to Windows Store/Windows Phone.
