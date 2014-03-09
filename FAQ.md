@@ -6,7 +6,7 @@ Other DLLs may contain code which is not supported by **Unity Free** or selected
 
 ### TUIO/Windows 7/iOS (multi)touch doesn't work.
 Make sure that you have an appropriate input source in the scene.  
-To receive TUIO messages you need [TUIOInput](TUIOInput), for touch input to work in Windows you need [Win7TouchInput](Win7TouchInput) or [Win8TouchInput](Win8TouchInput). And for a mobile device to work you need to have [MobileInput](MobileInput).
+To receive TUIO messages you need [TUIOInput](TUIOInput), for touch input to work in Windows you need [Win7TouchInput](Windows Inputs) or [Win8TouchInput](Windows Inputs). And for a mobile device to work you need to have [MobileInput](MobileInput).
 
 ### How to make gestures work together?
 For gestures to be recognized simultaneously you need to put one into another one's **Friendly Gestures** list in inspector or call _gesture1.AddFriendlyGesture(gesture2);_ from a script.  
