@@ -89,7 +89,7 @@ It's a way to implement single and double taps on the same object.
 
 But this behavior adds some delay to taps because double tap must fail first.
 
-## Precise control of gesture recognition
+## Precise control for gesture recognition
 Every gesture has ```IGestureDelegate Delegate``` property. [IGestureDelegate](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/IGestureDelegate.cs) is an interface which allows an external object to control a gesture.
 
 If **Delegate** is set it get's asked every time a gesture wants to do something:
