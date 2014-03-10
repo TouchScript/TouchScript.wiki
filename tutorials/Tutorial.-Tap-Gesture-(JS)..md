@@ -71,7 +71,8 @@ private var directions:Vector3[] = [
     new Vector3(-1, 1, 1),
     new Vector3(-1, 1, -1),
     new Vector3(1, 1, -1)
-];```
+];
+```
 
 ***
 
