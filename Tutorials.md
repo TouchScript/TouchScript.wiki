@@ -2,7 +2,7 @@
 
 ## Basic Tutorials  
 - [Tap Gesture](Tutorial.-Tap-Gesture.)  
-This tutorial covers how to set up TouchScript and use [Tap Gesture](Gestures).
+This tutorial covers how to set up TouchScript and how to use [Tap Gesture](Gestures).
 
 ## Advanced Tutorials
 - [Writing a Custom Gesture](Tutorial.-Writing-a-Custom-Gesture.)  
