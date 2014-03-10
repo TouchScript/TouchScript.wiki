@@ -30,9 +30,25 @@ For more info about handling state changes look at [Tutorials section](Tutorials
 ## Making gestures work together
 Usually when a gesture recognizes it stops all other gestures on the same GameObject from recognizing. The gesture which starts first gets exclusive rights. It's a good way to make sure that, for example, Pan Gesture stops Tap Gesture from recognizing.
 
-But sometimes you want two or more gestures to work together. Such gestures are called **Friendly** within the library. There are two ways to make gestures friendly:
+But sometimes you want two or more gestures work together. Such gestures are called **Friendly** within the library.  
+There are two ways to make gestures friendly:
 
 1. Add one to another one's **Friendly Gestures** list in inspector by dragging and dropping.
 2. Call ```gesture1.AddFriendlyGesture(gesture2);```.
 
 It doesn't matter what gesture you added to another one's Friendly Gestures list. If one gesture is friendly with another, the second one will automatically be friendly with the first one.
+
+## Requiring a gesture to fail
+If you want gesture A to recognize only when gesture B fails you can set B to A's ```RequireGestureToFail``` in inspector or via script. In this case gesture A won't recognize until gesture B fails.
+
+It's a way to implement single and double taps on the same object.
+
+But this behavior adds some delay to taps because double tap must fail first.
+
+## Precise control of gesture recognition
+Every gesture has ```IGestureDelegate Delegate``` property. [IGestureDelegate](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/IGestureDelegate.cs) is an interface which allows an external object to control a gesture.
+
+If **Delegate** is set it get's asked every time a gesture wants to do something:
+- ```bool ShouldReceiveTouch(Gesture gesture, ITouch touch);``` is called when a new touch is going to be added to the gesture. You can discard this touch if you want.
+- ```bool ShouldBegin(Gesture gesture);``` is called when the gesture is about to begin. You can prevent it from beginning.
+- ```bool ShouldRecognizeSimultaneously(Gesture first, Gesture second);``` is called when two gestures want to work simultaneously. Usually this is ruled by *Friendly Gestures* property, but you can override this behavior using a *Delegate*.
