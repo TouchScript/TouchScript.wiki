@@ -127,4 +127,6 @@ private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e
 
 The code just replaces our cube with 8 smaller cubes and applies random forces to them.
 
-Now you can run your scene and try clicking the cubes.
+Now you can run your scene and try clicking the cubes. You will probably end up with something like this:
+
+![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/6.png)
