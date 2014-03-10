@@ -1,7 +1,7 @@
 In this tutorial you will learn how to set up a basic scene using TouchScript and use [Tap Gesture](Gestures) to handle user interaction.
 
 This tutorial uses **UnityScript (JS)**.  
-If you prefer to code in **C#** please read the same tutorial but which uses C#: [Tap Gesture](Tutorial.- Tap-Gesture.).
+If you prefer to code in **C#** please read the same tutorial but which uses C#: [Tap Gesture](Tutorial.-Tap-Gesture.).
 
 *This example was originally created by [@mholub](https://github.com/mholub).*
 
