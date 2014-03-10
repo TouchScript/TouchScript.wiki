@@ -47,7 +47,7 @@ Please refer to [the manual](Gestures) to find out what all these parameters mea
 ***
 
 **(6)** Create a new script, we called it ```TapJS_Breaker```. Attach it to the cube and open in an IDE.  
-Please open the script's code from this repository and follow along: [TapJS_Breaker.js](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Basic/Scripts/TapJS_Breaker.js).
+Please open the script's code from this repository and follow along: [TapJS_Breaker.js](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Tap/Scripts/TapJS_Breaker.js).
 
 ***
 
