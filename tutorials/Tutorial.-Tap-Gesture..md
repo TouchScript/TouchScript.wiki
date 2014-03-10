@@ -36,7 +36,7 @@ Now you can run the scene and click around the screen. You will see debug circle
 
 > Note: you can simulate multitouch input with [mouse](MouseInput) by pressing and holding **ALT** while clicking on the screen.
 
-***
+## Adding TapGesture
 
 **(5)** Now we can add [TapGesture](Gestures) to the cube to make it interactive. Select the cube and either go to *Component / TouchScript / Gestures / Tap Gesture* or press *Add Component* button and type ```Tap Gesture```. When you add tap gesture your cube should look like this:
 
@@ -148,3 +148,80 @@ The code just replaces our cube with 8 smaller cubes and applies random forces t
 Now you can run your scene and try clicking the cubes. You will probably end up with something like this:
 
 ![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/6.png)
+
+> Note: the scene will work fine with multitouch input. You can either publish it to a mobile device or [use your phone/tablet to test it remotely](Testing-multitouch-on-a-PC).
+
+## Using hit information
+
+There are situations when you don't only want to know that a user tapped an object, but where exactly this tap happened. Let's take a look how to get this information.
+
+**(11)** Add a **TapGesture** to the plane in the scene. We will make that when you tap on it a new cube is spawned above the touch point.
+
+**(12)** Create a new script, we called it ```Tap_Spawner```. Add it to your plane. Open the script in an IDE.  
+Please open the script's code from this repository and follow along: [Tap_Breaker.cs](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Basic/Scripts/BasicExample_Spawner.cs).
+
+***
+
+**(13)** First, we will need to add several properties:
+
+```csharp
+public Transform CubePrefab;
+public Transform Container;
+public float Scale = .5f;
+```
+
+We will need a cube prefab to clone, a container not to clog our scene hierarchy with cloned objects, and a starting scale of cloned cubes. Return to your scene, create a prefab of your cube on the scene, assign it to ```CubePrefab``` property and return back to the script.
+
+***
+
+**(14)** Next, we will need to subscribe to ```StateChanged``` event.
+
+```csharp
+private void OnEnable()
+{
+    GetComponent<TapGesture>().StateChanged += tapStateChangedHandler;
+}
+
+private void OnDisable()
+{
+    GetComponent<TapGesture>().StateChanged -= tapStateChangedHandler;
+}
+```
+
+***
+
+**(15)** And add the actual event handler.
+
+```csharp
+private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e)
+{
+    if (e.State == Gesture.GestureState.Recognized)
+    {
+        var gesture = sender as TapGesture;
+        ITouchHit hit;
+        gesture.GetTargetHitResult(out hit);
+        var hit3d = hit as ITouchHit3D;
+        if (hit3d == null) return;
+
+        Color color = new Color(Random.value, Random.value, Random.value);
+        var cube = Instantiate(CubePrefab) as Transform;
+        cube.parent = Container;
+        cube.name = "Cube";
+        cube.localScale = Vector3.one*Scale*cube.localScale.x;
+        cube.position = hit3d.Point + hit3d.Normal*2;
+        cube.renderer.material.color = color;
+    }
+}
+```
+
+You should pay attention to several moments here.
+
+First, using ```gesture.GetTargetHitResult(out hit);``` method we get information about where the object was actually hit when the gesture was recognized. This information is passed around in ```ITouchHit``` objects.
+
+Second, as we actually know that our plane object is in 3d we can assume that ```hit``` will be of type ```ITouchHit3D``` and cast it to this type: ```var hit3d = hit as ITouchHit3D;```.
+
+> Note: TouchScript can work with various touch sources and various touch targets. Apart from 3D objects in your scene you can have other touchable objects. But, it's a more advanced topic and won't be covered here.
+
+And the last, we use information from ```hit3d``` to position our newly created cube: ```cube.position = hit3d.Point + hit3d.Normal*2;```. As you see, ```ITouchHit3D``` gives us actual hit point and normal in this point.
+
+> Note: you should never save ```ITouchHit``` objects in your code, because they might be reused internally by the library.
