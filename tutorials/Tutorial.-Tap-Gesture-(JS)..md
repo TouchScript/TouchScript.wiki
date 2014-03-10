@@ -38,9 +38,9 @@ Now you can run the scene and click around the screen. You will see debug circle
 
 ## Adding TapGesture
 
-**(5)** Now we can add [TapGesture](Gestures) to the cube to make it interactive. Select the cube and either go to *Component / TouchScript / Gestures / Tap Gesture* or press *Add Component* button and type ```Tap Gesture```. When you add tap gesture your cube should look like this:
+**(5)** Now we can add [TapGesture](Gestures) to the cube to make it interactive. Select the cube and either go to *Component / TouchScript / Gestures / Tap Gesture* or press *Add Component* button and type ```Tap Gesture```. Make sure that you have **Use SendMessage** checked. This is how we are going to react to taps in our JS code. When you add tap gesture your cube should look like this:
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/5.png)
+![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/5b.png)
 
 Please refer to [the manual](Gestures) to find out what all these parameters mean.
 
@@ -75,35 +75,17 @@ private var directions:Vector3[] = [
 
 ***
 
-**(9)** After that, we'll subscribe to the gesture ```StateChanged``` event. This event is dispatched when a gesture changes state. We will be interested in one particular state which is called **Recognized**.  
-[Read more about gestures and states](Gestures).  
-
-It's a good practice to unsubscribe from events when you don't need them anymore. That's what we are doing in ```OnDisable``` method.
-
-```csharp
-private void OnEnable()
-{
-    // subscribe to gesture's state change event
-    GetComponent<TapGesture>().StateChanged += tapStateChangedHandler;
-}
-
-private void OnDisable()
-{
-    // don't forget to unsubscribe
-    GetComponent<TapGesture>().StateChanged -= tapStateChangedHandler;
-}
-```
+**(9)** If you use **SendMessage** you don't need to subscribe to any events to get notified of a gesture's state changes. You just need to define a method called ```function OnGestureStateChanged(sender:Gesture):void``` which receives current gesture as a parameter.
 
 ***
 
-**(10)** Now let's add ```tapStateChangedHandler```.
+**(10)** Now let's add ```OnGestureStateChanged``` function.
 
-```csharp
-private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e)
+```js
+function OnGestureStateChanged(sender:Gesture):void
 {
     // if gesture is recognized
-    if (e.State == Gesture.GestureState.Recognized)
-    {
+    if (sender.State == Gesture.GestureState.Recognized) {
     }
 }
 ```
@@ -111,22 +93,21 @@ private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e
 In the code the first thing we do is checking what state the gesture is in. As we mentioned before, we are interested in **Recognized** state. It means that our ```TapGesture``` recognized a tap.
 [Read more about gestures and states](Gestures).  
 
-Full code for ```tapStateChangedHandler``` function will look like this:
+Full code for ```OnGestureStateChanged``` function will look like this:
 
-```csharp
-private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e)
+```js
+function OnGestureStateChanged(sender:Gesture):void
 {
     // if gesture is recognized
-    if (e.State == Gesture.GestureState.Recognized)
-    {
+    if (sender.State == Gesture.GestureState.Recognized) {
         // if we are not too small
         if (transform.localScale.x > 0.05f)
         {
-            Color color = new Color(Random.value, Random.value, Random.value);
+            var color:Color = new Color(Random.value, Random.value, Random.value);
             // break this cube into 8 parts
-            for (int i = 0; i < 8; i++)
+            for (var i:int = 0; i < 8; i++)
             {
-                var obj = Instantiate(gameObject) as GameObject;
+                var obj:GameObject = Instantiate(gameObject) as GameObject;
                 var cube = obj.transform;
                 cube.parent = transform.parent;
                 cube.name = "Cube";
@@ -155,10 +136,12 @@ There are situations when you don't only want to know that a user tapped an obje
 
 **(11)** Add a **TapGesture** to the plane in the scene. We will make that when you tap on it a new cube is spawned above the touch point.
 
+Once again don't forget to check **Use SendMessage** check box to receive state change messages.
+
 ***
 
-**(12)** Create a new script, we called it ```Tap_Spawner```. Add it to your plane. Open the script in an IDE.  
-Please open the script's code from this repository and follow along: [Tap_Breaker.cs](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Basic/Scripts/BasicExample_Spawner.cs).
+**(12)** Create a new script, we called it ```TapJS_Spawner```. Add it to your plane. Open the script in an IDE.  
+Please open the script's code from this repository and follow along: [Tap_Breaker.cs](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Tap/Scripts/TapJS_Spawner.js).
 
 ***
 
