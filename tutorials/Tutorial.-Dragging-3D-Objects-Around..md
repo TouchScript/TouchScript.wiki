@@ -3,7 +3,7 @@ In this tutorial you will learn how to use *PanGesture* to move 3D objects in tr
 ## Preparing the scene
 **(1)** First, we will need a new scene. Please follow [Preparing the scene](Tutorial.-Tap-Gesture.#wiki-preparing-the-scene) section of the previous tutorial to create necessary TouchScript objects.
 
-But this time the scene should look like this: 3 floating objects with green buttons, *Touch Debugger* and 2 input sources.
+But this time the scene should look like this: 3 floating objects with green buttons (instances of the same prefab), *Touch Debugger* and 2 input sources.
 
 ![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Dragging-3D-Objects-Around/1.png)
 
@@ -16,5 +16,96 @@ We are going to make these objects interactive.
 [Read more about layers.](Layers)
 
 ## Creating a button
-**(3)** Let's create a simple 3D button which reacts on touches. For this purpose we will need three gestures: *PressGesture*, *ReleaseGesture* and *TapGesture*.
+**(3)** Let's create a simple 3D button which reacts on touches. For this purpose we will need three gestures: *PressGesture*, *ReleaseGesture* and *TapGesture*. Add them to a green button you created earlier.
 
+![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Dragging-3D-Objects-Around/3.png)
+
+**(4)** Next, we'll need to create a script for this button. Create a new script, call it **Pan_Button.cs** and add to your button. Put this code in the script:
+
+```csharp
+public class Pan_Button : MonoBehaviour
+{
+    private float startY;
+
+    private void Awake()
+    {
+        startY = transform.localPosition.y;
+    }
+
+    private void OnEnable()
+    {
+        GetComponent<PressGesture>().StateChanged += pressStateChangeHandler;
+        GetComponent<ReleaseGesture>().StateChanged += releaseStateChangeHandler;
+    }
+
+    private void OnDisable()
+    {
+        GetComponent<PressGesture>().StateChanged -= pressStateChangeHandler;
+        GetComponent<ReleaseGesture>().StateChanged -= releaseStateChangeHandler;
+    }
+
+    private void releaseStateChangeHandler(object sender, GestureStateChangeEventArgs e)
+    {
+        if (e.State == Gesture.GestureState.Recognized)
+        {
+            transform.localPosition = new Vector3(0, startY, 0);
+        }
+    }
+
+    private void pressStateChangeHandler(object sender, GestureStateChangeEventArgs e)
+    {
+        if (e.State == Gesture.GestureState.Recognized)
+        {
+            transform.localPosition = new Vector3(0, startY - transform.localScale.y * .9f, 0);
+        }
+    }
+}
+```
+
+This code subscribes to *PressGesture* and *ReleaseGesture* to get notified of ```StateChanged``` events. And uses these events to move the button down (on press) and up (on release). 
+
+Press **Play** and try to click on buttons.
+
+**(5)** Now it's time to set up a reaction to button presses.
+
+Create a new script, call it **Pan_Object.cs** and attach it to button's container. The object on the screenshot which holds both *Button* and *Base*. Put this code in the script:
+
+```csharp
+public class Pan_Object : MonoBehaviour
+{
+    private Quaternion targetRotation;
+
+    private void Awake()
+    {
+        targetRotation = transform.localRotation;
+    }
+
+    private void OnEnable()
+    {
+        transform.FindChild("Button").GetComponent<TapGesture>().StateChanged += tapStateChangeHandler;
+    }
+
+    private void OnDisable()
+    {
+        transform.FindChild("Button").GetComponent<TapGesture>().StateChanged -= tapStateChangeHandler;
+    }
+	
+    void Update()
+    {
+        transform.localRotation = Quaternion.Lerp(transform.localRotation, targetRotation, .1f);
+    }
+
+    private void tapStateChangeHandler(object sender, GestureStateChangeEventArgs e)
+    {
+        if (e.State == Gesture.GestureState.Recognized)
+        {
+            targetRotation = Quaternion.Euler(0, 90, 0) * targetRotation;
+        }
+    }
+}
+```
+
+This script gets *TapGesture* from **Button** and subscribes to its ```StateChanged``` event. So, when a user taps on the button this script rotates the object it is attached to.
+
+## Moving objects around
+**(6)** Add **SimplePanGesture** and **Transformer2D** to the container object you added the last script to.
