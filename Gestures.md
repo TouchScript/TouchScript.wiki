@@ -37,7 +37,7 @@ TouchScript includes the following gestures.
 1. [Simple Scale Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimpleScaleGesture.cs) / [Scale Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/ScaleGesture.cs)(continuous) — recognizes a scale gesture.
 1. [Simple Rotate Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimpleScaleGesture.cs) / [Rotate Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/ScaleGesture.cs) (continuous) — recognizes a rotate gesture.
 
-While PanGesture, ScaleGesture and RotateGesture divide points into clusters and work with clusters' centers, which is good strategy on large touch devices, for small or mobile devices you should use their *Simple* variants. SimplePanGesture, SimpleScaleGesture and SimpleRotateGesture use only first two touches to perform their operations saving some unnecessary calculations.
+While _PanGesture_, _ScaleGesture_ and _RotateGesture_ divide points into clusters and work with clusters' centers, which is good strategy on large touch devices, for small or mobile devices you should use their *Simple* variants. _SimplePanGesture_, _SimpleScaleGesture_ and _SimpleRotateGesture_ use only first two touches to perform their operations saving on some unnecessary calculations.
 
 ## Working with gestures
 When you add a **Gesture** to a **GameObject**, next you need to subscribe to its ```StateChanged``` event.
