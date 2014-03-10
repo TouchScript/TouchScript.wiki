@@ -52,6 +52,10 @@ private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e
 For more info about handling state changes look at [Tutorials section](Tutorials).
 
 ## Gestures bundled with TouchScript
+TouchScript comes with the following gestures:
+
+1. [TapGesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/TapGesture.cs) (discrete) — recognized a single/double/tripple tap.
+
 
 ## Making gestures work together
 Usually when a gesture recognizes it stops all other gestures on the same GameObject from recognizing. The gesture which starts first gets exclusive rights. It's a good way to make sure that, for example, Pan Gesture stops Tap Gesture from recognizing.
