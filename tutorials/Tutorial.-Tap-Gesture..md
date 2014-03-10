@@ -234,4 +234,4 @@ As you see, ```ITouchHit3D``` gives us actual hit point and normal in this point
 Now, when you tap on the plane you get cubes spawned right where you tapped.
 
 ## Conclusion
-In this tutorial you have learned how to set up a basic TouchScript scene and how to use **TapGesture***.
+In this tutorial you have learned how to set up a basic TouchScript scene and how to use **TapGesture**.
