@@ -20,7 +20,8 @@ To import examples navigate to _Examples_ folder in the project where you import
 
 After you import examples you can browse through scenes in _Examples/General_ folder.  
 
-If you are using mouse, you can test multitouch gestures with a fake touch which you can place anywhere on the screen with **ALT+CLICK** ([read more about MouseInput](MouseInput)). If you want to test examples from a TUIO-enabled device or from your phone/tablet [you can read more about TUIO here](TUIOInput).
+## Testing multitouch gestures
+If you are using mouse, you can test multitouch gestures with a fake touch which you can place anywhere on the screen with **ALT+CLICK** ([read more about MouseInput](MouseInput)). If you want to test examples from a TUIO-enabled device or from your phone/tablet [you can read more about testing multitouch gestures here](Testing-multitouch-on-a-PC).
 
 ## Tutorials
 For every example there is a tutorial. If you want a step-by-step explanation of the code in examples [please refer to Tutorials section](Tutorials).

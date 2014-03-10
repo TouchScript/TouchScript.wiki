@@ -20,7 +20,7 @@
  - **Manages simultaneous gesture recognition within scene hierarchy (inspired by iOS).**
  - Groups touch points into clusters on big touch surfaces.
  - Comes with many commonly used gestures. Easy to write custom ones.
- - Easy to test multitouch gestures without actual multitouch device using built-in second touch simulator (activated with ALT+CLICK), [TUIOPad on iOS](https://itunes.apple.com/us/app/tuiopad/id412446962) or [TUIODroid on Android](https://play.google.com/store/apps/details?id=tuioDroid.impl&hl=en").
+ - Easy to test multitouch gestures without actual multitouch device using built-in second touch simulator (activated with ALT+CLICK), [TUIOPad on iOS](https://itunes.apple.com/us/app/tuiopad/id412446962) or [TUIODroid on Android](https://play.google.com/store/apps/details?id=tuioDroid.impl&hl=en"). [Read more](Testing-multitouch-on-a-PC).
  - **It's free and open-source. Licensed under MIT license.**
 
 ## Getting started
