@@ -61,7 +61,7 @@ private Vector3[] directions =
 };
 ```
 
-**(8)** After that, we'll subscribe to the gesture ```StateChanged``` event. This event is dispatched when a gesture changes state.  
+**(8)** After that, we'll subscribe to the gesture ```StateChanged``` event. This event is dispatched when a gesture changes state. We will be interested in one particular state which is called **Recognized**.  
 [Read more about gestures and states](Gestures).  
 
 It's a good practice to unsubscribe from events when you don't need them anymore. That's what we are doing in ```OnDisable``` method.
@@ -70,12 +70,61 @@ It's a good practice to unsubscribe from events when you don't need them anymore
 private void OnEnable()
 {
     // subscribe to gesture's state change event
-    GetComponent<TapGesture>().StateChanged += tapStateChangedhandler;
+    GetComponent<TapGesture>().StateChanged += tapStateChangedHandler;
 }
 
 private void OnDisable()
 {
     // don't forget to unsubscribe
-    GetComponent<TapGesture>().StateChanged -= tapStateChangedhandler;
+    GetComponent<TapGesture>().StateChanged -= tapStateChangedHandler;
 }
 ```
+
+**(9)** Now let's add ```tapStateChangedHandler```.
+
+```csharp
+private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e)
+{
+    // if gesture is recognized
+    if (e.State == Gesture.GestureState.Recognized)
+    {
+    }
+}
+```
+
+In the code the first thing we do is checking what state the gesture is in. As we mentioned before, we are interested in **Recognized** state. It means that our ```TapGesture``` recognized a tap.
+[Read more about gestures and states](Gestures).  
+
+Full code for ```tapStateChangedHandler``` function will look like this:
+
+```csharp
+private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e)
+{
+    // if gesture is recognized
+    if (e.State == Gesture.GestureState.Recognized)
+    {
+        // if we are not too small
+        if (transform.localScale.x > 0.05f)
+        {
+            Color color = new Color(Random.value, Random.value, Random.value);
+            // break this cube into 8 parts
+            for (int i = 0; i < 8; i++)
+            {
+                var obj = Instantiate(gameObject) as GameObject;
+                var cube = obj.transform;
+                cube.parent = transform.parent;
+                cube.name = "Cube";
+                cube.localScale = 0.5f * transform.localScale;
+                cube.position = transform.TransformPoint(directions[i] / 4);
+                cube.rigidbody.AddForce(Power * Random.insideUnitSphere, ForceMode.VelocityChange);
+                cube.renderer.material.color = color;
+            }
+            Destroy(gameObject);
+        }
+    }
+}
+```
+
+The code just replaces our cube with 8 smaller cubes and applies random forces to them.
+
+Now you can run your scene and try clicking the cubes.
