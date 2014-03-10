@@ -25,6 +25,26 @@ When you add a **Gesture** to a **GameObject**, next you need to subscribe to it
 - If you use **C#** you just add an event handler like this: ```gesture.StateChanged += gestureStateChangedHandler;```. Where the handler method must have the following signature: ```void gestureStateChangedHandler(object sender, GestureStateChangeEventArgs e)```. ```GestureStateChangeEventArgs``` has *State* and *PreviousState* properties.
 - If you use **UnityScript**, first, you need to make sure that **Use SendMessage** check box is checked on the gesture. After that you need to declare a method in your script with signature ```OnGestureStateChanged(sender:Gesture):void``` which will be called every time the gesture changes state. To find out the current state use ```sender.State``` property.
 
+Example code:
+
+```csharp
+private void OnEnable()
+{
+    GetComponent<TapGesture>().StateChanged += tapStateChangedHandler;
+}
+
+private void OnDisable()
+{
+    GetComponent<TapGesture>().StateChanged -= tapStateChangedHandler;
+}
+
+private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e)
+{
+    if (e.State == Gesture.GestureState.Recognized)
+    {
+    }
+}
+```
 For more info about handling state changes look at [Tutorials section](Tutorials).
 
 ## Gestures bundled with TouchScript
