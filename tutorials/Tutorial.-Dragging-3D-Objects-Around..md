@@ -8,3 +8,7 @@ But this time the scene should look like this: 3 floating objects with green but
 ![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Dragging-3D-Objects-Around/1.png)
 
 We are going to make these objects interactive.
+
+**(2)** Now, let's add a *CameraLayer* to our camera. Camera layer is used to "see" which objects in the scene can be touched. If you don't add a layer to your scene, TouchScript will create one for you and put it on main camera.
+
+[Read more about layers.](Layers)
