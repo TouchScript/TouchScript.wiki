@@ -157,6 +157,8 @@ There are situations when you don't only want to know that a user tapped an obje
 
 **(11)** Add a **TapGesture** to the plane in the scene. We will make that when you tap on it a new cube is spawned above the touch point.
 
+***
+
 **(12)** Create a new script, we called it ```Tap_Spawner```. Add it to your plane. Open the script in an IDE.  
 Please open the script's code from this repository and follow along: [Tap_Breaker.cs](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Basic/Scripts/BasicExample_Spawner.cs).
 
@@ -222,6 +224,11 @@ Second, as we actually know that our plane object is in 3d we can assume that ``
 
 > Note: TouchScript can work with various touch sources and various touch targets. Apart from 3D objects in your scene you can have other touchable objects. But, it's a more advanced topic and won't be covered here.
 
-And the last, we use information from ```hit3d``` to position our newly created cube: ```cube.position = hit3d.Point + hit3d.Normal*2;```. As you see, ```ITouchHit3D``` gives us actual hit point and normal in this point.
+And the last, we use information from ```hit3d``` to position our newly created cube: ```cube.position = hit3d.Point + hit3d.Normal*2;```.  
+As you see, ```ITouchHit3D``` gives us actual hit point and normal in this point.
 
 > Note: you should never save ```ITouchHit``` objects in your code, because they might be reused internally by the library.
+
+***
+
+Now, when you tap on the plane you get cubes spawned right where you tapped.
