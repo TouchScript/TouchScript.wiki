@@ -25,11 +25,14 @@ TouchScript includes the following gestures.
 **DISCRETE**:
 
 1. [Tap Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/TapGesture.cs) (discrete) — recognizes a single/double/tripple tap.
-1. [Press Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/PressGesture.cs) (discrete) — recognizes when a user presses an object, i.e. when the first touch lands on it. *Is automatically friendly with any other gesture*.
-1. [Release Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/ReleaseGesture.cs) (discrete) — recognizes when a user releases an object, i.e. when the last touch is lifted off. *Is automatically friendly with any other gesture*.
+1. [Press Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/PressGesture.cs) (discrete) — recognizes when a user presses an object, i.e. when the first touch lands on it. *Is automatically friendly with any other gesture*.
+1. [Release Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/ReleaseGesture.cs) (discrete) — recognizes when a user releases an object, i.e. when the last touch is lifted off. *Is automatically friendly with any other gesture*.
 1. [LongPress Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/LongPressGesture.cs) (discrete) — recognizes when a user holds touches on an object for a specific time interval.
 1. [Flick Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/FlickGesture.cs) (discrete) — recognizes a flick gesture in any direction.
 
+**CONTINUOUS:**
+
+1. [Meta Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/MetaGesture.cs) (discrete) — recognizes a single/double/tripple tap.
 ## Working with gestures
 When you add a **Gesture** to a **GameObject**, next you need to subscribe to its ```StateChanged``` event.
 
