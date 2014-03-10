@@ -32,7 +32,13 @@ TouchScript includes the following gestures.
 
 **CONTINUOUS:**
 
-1. [Meta Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/MetaGesture.cs) (discrete) — recognizes a single/double/tripple tap.
+1. [Meta Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/MetaGesture.cs) (continuous) — redispatches all touch events for an object it is attached to as separate events. If you are considering to use *MetaGesture* it's usually better to create a custom gesture instead.
+1. [Simple Pan Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimplePanGesture.cs)  / [Pan Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/PanGesture.cs)  (continuous) — recognizes a pan gesture.
+1. [Simple Scale Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimpleScaleGesture.cs) / [Scale Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/ScaleGesture.cs)(continuous) — recognizes a scale gesture.
+1. [Simple Rotate Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimpleScaleGesture.cs) / [Rotate Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/ScaleGesture.cs) (continuous) — recognizes a rotate gesture.
+
+While PanGesture, ScaleGesture and RotateGesture divide points into clusters and work with clusters' centers, which is good strategy on large touch devices, for small or mobile devices you should use their *Simple* variants. SimplePanGesture, SimpleScaleGesture and SimpleRotateGesture use only first two touches to perform their operations saving some unnecessary calculations.
+
 ## Working with gestures
 When you add a **Gesture** to a **GameObject**, next you need to subscribe to its ```StateChanged``` event.
 
