@@ -142,7 +142,7 @@ Once again don't forget to check **Use SendMessage** check box to receive state 
 ***
 
 **(12)** Create a new script, we called it ```TapJS_Spawner```. Add it to your plane. Open the script in an IDE.  
-Please open the script's code from this repository and follow along: [Tap_Breaker.cs](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Tap/Scripts/TapJS_Spawner.js).
+Please open the script's code from this repository and follow along: [TapJS_Spawner.js](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Tap/Scripts/TapJS_Spawner.js).
 
 ***
 
