@@ -47,7 +47,7 @@ Please refer to [the manual](Gestures) to find out what all these parameters mea
 ***
 
 **(6)** Create a new script, we called it ```Tap_Breaker```. Attach it to the cube and open in an IDE.  
-Please open the script's code from this repository and follow along: [Tap_Breaker.cs](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Basic/Scripts/BasicExample_Breaker.cs).
+Please open the script's code from this repository and follow along: [Tap_Breaker.cs](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Tap/Scripts/Tap_Breaker.cs).
 
 ***
 
@@ -160,7 +160,7 @@ There are situations when you don't only want to know that a user tapped an obje
 ***
 
 **(12)** Create a new script, we called it ```Tap_Spawner```. Add it to your plane. Open the script in an IDE.  
-Please open the script's code from this repository and follow along: [Tap_Breaker.cs](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Basic/Scripts/BasicExample_Spawner.cs).
+Please open the script's code from this repository and follow along: [Tap_Breaker.cs](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Tap/Scripts/Tap_Spawner.cs).
 
 ***
 
