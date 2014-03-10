@@ -106,3 +106,6 @@ public class Pan_Object : MonoBehaviour
 ```
 
 This script gets *TapGesture* from **Button** and subscribes to its ```StateChanged``` event. So, when a user taps on the button this script rotates the object it is attached to.
+
+## Moving objects around
+**(6)** Add **SimplePanGesture** and **Transformer2D** to the container object you added the last script to.
