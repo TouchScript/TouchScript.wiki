@@ -11,6 +11,11 @@ In this tutorial you will learn how to set up a basic scene using TouchScript an
 
 **(3)** Add a [MouseInput](Input-Sources) to test the scene on your PC and a [MobileInput](Input-Sources) if you want to test on a mobile device. 
 
-> Note: if you don't add any input, when you run a scene MouseInput or MobileInput will be added automatically. But it's a good practice to specify and configure inputs beforehand.
+> Note: if you don't add any input, when you run a scene MouseInput or MobileInput will be added automatically.  
+But it's a good practice to specify and configure inputs beforehand.
 
 ![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/2.png)
+
+**(4)** Add *TouchScript/Prefabs/Touch Debugger* prefab to visualize your touches on the screen.
+
+![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/3.png)
