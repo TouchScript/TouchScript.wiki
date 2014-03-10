@@ -112,9 +112,9 @@ This script gets *TapGesture* from **Button** and subscribes to its ```StateChan
 
 ![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Dragging-3D-Objects-Around/4.png)
 
-Notice *SimplePanGesture's* properties. You need to set **Projection Type** to **Global** and **Projection Normal** to **(0, 1, 0)**. This is the direction of normal vector of the plane the object will move in 3D space. *Global Projection Type* means that the normal vector is in world coordinates. The other options are: Local and Camera.
+Notice *SimplePanGesture's* properties. You need to set **Projection Type** to **Global** and **Projection Normal** to **(0, 1, 0)**. This is the direction of normal vector of the plane the object will move in 3D space. *Global Projection Type* means that the normal vector is in world coordinates. The other options are: *Local* and *Camera*.
 
-**Transformer2D** is a behavior which subscribes to Pan/Scale/Rotate gestures and transform target object accordingly. In this tutorial we use it to move our objects.
+**Transformer2D** is a behavior which subscribes to Pan/Scale/Rotate gestures and transforms target object accordingly. In this tutorial we use it to move our objects.
 
 Try to move objects around and press green buttons. Notice that you can drag an object by touching its button.
 
