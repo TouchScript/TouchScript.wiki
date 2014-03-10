@@ -27,6 +27,8 @@ When you add a **Gesture** to a **GameObject**, next you need to subscribe to it
 
 For more info about handling state changes look at [Tutorials section](Tutorials).
 
+## Gestures bundled with TouchScript
+
 ## Making gestures work together
 Usually when a gesture recognizes it stops all other gestures on the same GameObject from recognizing. The gesture which starts first gets exclusive rights. It's a good way to make sure that, for example, Pan Gesture stops Tap Gesture from recognizing.
 
@@ -52,3 +54,6 @@ If **Delegate** is set it get's asked every time a gesture wants to do something
 - ```bool ShouldReceiveTouch(Gesture gesture, ITouch touch);``` is called when a new touch is going to be added to the gesture. You can discard this touch if you want.
 - ```bool ShouldBegin(Gesture gesture);``` is called when the gesture is about to begin. You can prevent it from beginning.
 - ```bool ShouldRecognizeSimultaneously(Gesture first, Gesture second);``` is called when two gestures want to work simultaneously. Usually this is ruled by *Friendly Gestures* property, but you can override this behavior using a *Delegate*.
+
+## Writing your own gestures
+Please [refer to this tutorial](Tutorial.-Writing-a-Custom-Gesture.) if you want to write your own gesture.
