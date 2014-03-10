@@ -23,6 +23,7 @@ If you want to know more about how gestures work, please read [this article](The
 TouchScript includes the following gestures.
 
 **DISCRETE**:
+
 1. [Tap Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/TapGesture.cs) (discrete) — recognizes a single/double/tripple tap.
 1. [Press Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/PressGesture.cs) (discrete) — recognizes when a user presses an object, i.e. when the first touch lands on it. *Is automatically friendly with any other gesture*.
 1. [Release Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/ReleaseGesture.cs) (discrete) — recognizes when a user releases an object, i.e. when the last touch is lifted off. *Is automatically friendly with any other gesture*.
