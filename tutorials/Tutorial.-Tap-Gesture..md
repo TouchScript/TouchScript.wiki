@@ -61,7 +61,9 @@ private Vector3[] directions =
 };
 ```
 
-**(8)** After that, we'll subscribe to the gesture ```StateChanged``` event. This event is dispatched when a gesture changes state. [Read more about gestures and states](Gestures).  
+**(8)** After that, we'll subscribe to the gesture ```StateChanged``` event. This event is dispatched when a gesture changes state.  
+[Read more about gestures and states](Gestures).  
+
 It's a good practice to unsubscribe from events when you don't need them anymore. That's what we are doing in ```OnDisable``` method.
 
 ```csharp
