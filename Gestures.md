@@ -22,7 +22,11 @@ If you want to know more about how gestures work, please read [this article](The
 ## Working with gestures
 When you add a **Gesture** to a **GameObject**, next you need to subscribe to its ```StateChanged``` event.
 
-- If you use **C#** you just add an event handler like this: ```gesture.StateChanged += gestureStateChangedHandler;```. Where the handler method must have the following signature: ```void gestureStateChangedHandler(object sender, GestureStateChangeEventArgs e)```. ```GestureStateChangeEventArgs``` has *State* and *PreviousState* properties.
+- If you use **C#** you just add an event handler like this:  
+```gesture.StateChanged += gestureStateChangedHandler;```.  
+Where the handler method must have the following signature:  
+```void gestureStateChangedHandler(object sender, GestureStateChangeEventArgs e)```.  
+```GestureStateChangeEventArgs``` has *State* and *PreviousState* properties.
 - If you use **UnityScript**, first, you need to make sure that **Use SendMessage** check box is checked on the gesture. After that you need to declare a method in your script with signature ```OnGestureStateChanged(sender:Gesture):void``` which will be called every time the gesture changes state. To find out the current state use ```sender.State``` property.
 
 Example code:
