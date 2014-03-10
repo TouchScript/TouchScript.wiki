@@ -123,4 +123,6 @@ This tutorial shows how TouchScript works with gestures in transform hierarchy.
 You should pay attention to two important aspects:
 
 1. You can drag objects by pressing green buttons. This is what most of the other touch libraries can't do right. This is possible because
- - *TapGesture* fails when *SimplePanGesture*
+ - *TapGesture* fails when *SimplePanGesture* recognizes,
+ - Buttons with *TapGesture* attached are children of Button containers, so touches from green buttons go up by hierarchy to their parent transforms.
+2. Floating objects are completely independent. You can interact with them at the same time, TouchScript makes gesture recognition in transform hierarchy extremely easy.
