@@ -19,6 +19,14 @@ A gesture is a state machine. It gets touch input and changes state when it reco
 
 If you want to know more about how gestures work, please read [this article](The-Journey-of-a-Touch-Point).
 
+## Gestures bundled with TouchScript
+TouchScript comes with the following gestures:
+
+1. [Tap Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/TapGesture.cs) (discrete) — recognizes a single/double/tripple tap.
+1. [Press Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/PressGesture.cs) (discrete) — recognizes when a user presses an object, i.e. when the first touch lands on it. *Is automatically friendly with any other gesture*.
+1. [Release Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/ReleaseGesture.cs) (discrete) — recognizes when a user releases an object, i.e. when the last touch is lifted off. *Is automatically friendly with any other gesture*.
+1. [LongPress Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/LongPressGesture.cs) (discrete) — recognizes when a user holds touches on an object for a specific time interval.
+
 ## Working with gestures
 When you add a **Gesture** to a **GameObject**, next you need to subscribe to its ```StateChanged``` event.
 
@@ -50,12 +58,6 @@ private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e
 }
 ```
 For more info about handling state changes look at [Tutorials section](Tutorials).
-
-## Gestures bundled with TouchScript
-TouchScript comes with the following gestures:
-
-1. [TapGesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/TapGesture.cs) (discrete) — recognized a single/double/tripple tap.
-
 
 ## Making gestures work together
 Usually when a gesture recognizes it stops all other gestures on the same GameObject from recognizing. The gesture which starts first gets exclusive rights. It's a good way to make sure that, for example, Pan Gesture stops Tap Gesture from recognizing.
