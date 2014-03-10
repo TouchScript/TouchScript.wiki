@@ -148,46 +148,32 @@ Please open the script's code from this repository and follow along: [Tap_Breake
 
 **(13)** First, we will need to add several properties:
 
-```csharp
-public Transform CubePrefab;
-public Transform Container;
-public float Scale = .5f;
+```js
+var CubePrefab:Transform;
+var Container:Transform;
+var Scale:float = .5f;
 ```
 
 We will need a cube prefab to clone, a container not to clog our scene hierarchy with cloned objects, and a starting scale of cloned cubes. Return to your scene, create a prefab of your cube on the scene, assign it to ```CubePrefab``` property and return back to the script.
 
 ***
 
-**(14)** Next, we will need to subscribe to ```StateChanged``` event.
-
-```csharp
-private void OnEnable()
-{
-    GetComponent<TapGesture>().StateChanged += tapStateChangedHandler;
-}
-
-private void OnDisable()
-{
-    GetComponent<TapGesture>().StateChanged -= tapStateChangedHandler;
-}
-```
+**(14)** If you use **SendMessage** you don't need to subscribe to any events to get notified of a gesture's state changes. You just need to define a method called ```function OnGestureStateChanged(sender:Gesture):void``` which receives current gesture as a parameter.
 
 ***
 
-**(15)** And add the actual event handler.
+**(15)** Now let's add ```OnGestureStateChanged``` function.
 
-```csharp
-private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e)
+```js
+function OnGestureStateChanged(sender:Gesture):void
 {
-    if (e.State == Gesture.GestureState.Recognized)
-    {
-        var gesture = sender as TapGesture;
-        ITouchHit hit;
-        gesture.GetTargetHitResult(out hit);
+    if (sender.State == Gesture.GestureState.Recognized) {
+        var hit:ITouchHit;
+        sender.GetTargetHitResult(hit);
         var hit3d = hit as ITouchHit3D;
         if (hit3d == null) return;
 
-        Color color = new Color(Random.value, Random.value, Random.value);
+        var color = new Color(Random.value, Random.value, Random.value);
         var cube = Instantiate(CubePrefab) as Transform;
         cube.parent = Container;
         cube.name = "Cube";
@@ -200,7 +186,7 @@ private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e
 
 You should pay attention to several moments here.
 
-First, using ```gesture.GetTargetHitResult(out hit);``` method we get information about where the object was actually hit when the gesture was recognized. This information is passed around in ```ITouchHit``` objects.
+First, using ```sender.GetTargetHitResult(hit);``` method we get information about where the object was actually hit when the gesture was recognized. This information is passed around in ```ITouchHit``` objects.
 
 Second, as we actually know that our plane object is in 3d we can assume that ```hit``` will be of type ```ITouchHit3D``` and cast it to this type: ```var hit3d = hit as ITouchHit3D;```.
 
