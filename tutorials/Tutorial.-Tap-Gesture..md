@@ -77,7 +77,7 @@ private Vector3[] directions =
 
 ***
 
-**(9)** After that, we'll subscribe to the gesture ```StateChanged``` event. This event is dispatched when a gesture changes state. We will be interested in one particular state which is called **Recognized**.  
+**(9)** After that, we'll subscribe to TapGesture's ```Tapped``` event. This event is dispatched when gesture is recognized. All built-in gestures have special events which are dispatched when they are recognized. Also, you can subscribe to ```StateChanged``` event and check that the new state equals to ```GestureState.Recognized```.    
 [Read more about gestures and states](Gestures).  
 
 It's a good practice to unsubscribe from events when you don't need them anymore. That's what we are doing in ```OnDisable``` method.
@@ -85,60 +85,41 @@ It's a good practice to unsubscribe from events when you don't need them anymore
 ```csharp
 private void OnEnable()
 {
-    // subscribe to gesture's state change event
-    GetComponent<TapGesture>().StateChanged += tapStateChangedHandler;
+    // subscribe to gesture's Tapped event
+    GetComponent<TapGesture>().Tapped += tappedHandler;
 }
 
 private void OnDisable()
 {
     // don't forget to unsubscribe
-    GetComponent<TapGesture>().StateChanged -= tapStateChangedHandler;
+    GetComponent<TapGesture>().Tapped -= tappedHandler;
 }
 ```
 
 ***
 
-**(10)** Now let's add ```tapStateChangedHandler```.
+**(10)** Now let's add ```tappedHandler```.
 
 ```csharp
-private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e)
+private void tappedHandler(object sender, EventArgs e)
 {
-    // if gesture is recognized
-    if (e.State == Gesture.GestureState.Recognized)
+    // if we are not too small
+    if (transform.localScale.x > 0.05f)
     {
-    }
-}
-```
-
-In the code the first thing we do is checking what state the gesture is in. As we mentioned before, we are interested in **Recognized** state. It means that our ```TapGesture``` recognized a tap.
-[Read more about gestures and states](Gestures).  
-
-Full code for ```tapStateChangedHandler``` function will look like this:
-
-```csharp
-private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e)
-{
-    // if gesture is recognized
-    if (e.State == Gesture.GestureState.Recognized)
-    {
-        // if we are not too small
-        if (transform.localScale.x > 0.05f)
+        Color color = new Color(Random.value, Random.value, Random.value);
+        // break this cube into 8 parts
+        for (int i = 0; i < 8; i++)
         {
-            Color color = new Color(Random.value, Random.value, Random.value);
-            // break this cube into 8 parts
-            for (int i = 0; i < 8; i++)
-            {
-                var obj = Instantiate(gameObject) as GameObject;
-                var cube = obj.transform;
-                cube.parent = transform.parent;
-                cube.name = "Cube";
-                cube.localScale = 0.5f * transform.localScale;
-                cube.position = transform.TransformPoint(directions[i] / 4);
-                cube.rigidbody.AddForce(Power * Random.insideUnitSphere, ForceMode.VelocityChange);
-                cube.renderer.material.color = color;
-            }
-            Destroy(gameObject);
+            var obj = Instantiate(gameObject) as GameObject;
+            var cube = obj.transform;
+            cube.parent = transform.parent;
+            cube.name = "Cube";
+            cube.localScale = 0.5f * transform.localScale;
+            cube.position = transform.TransformPoint(directions[i] / 4);
+            cube.rigidbody.AddForce(Power * Random.insideUnitSphere, ForceMode.VelocityChange);
+            cube.renderer.material.color = color;
         }
+        Destroy(gameObject);
     }
 }
 ```
@@ -176,17 +157,17 @@ We will need a cube prefab to clone, a container not to clog our scene hierarchy
 
 ***
 
-**(14)** Next, we will need to subscribe to ```StateChanged``` event.
+**(14)** Next, we will need to subscribe to ```Tapped``` event.
 
 ```csharp
 private void OnEnable()
 {
-    GetComponent<TapGesture>().StateChanged += tapStateChangedHandler;
+    GetComponent<TapGesture>().Tapped += tappedHandler;
 }
 
 private void OnDisable()
 {
-    GetComponent<TapGesture>().StateChanged -= tapStateChangedHandler;
+    GetComponent<TapGesture>().Tapped -= tappedHandler;
 }
 ```
 
@@ -195,24 +176,21 @@ private void OnDisable()
 **(15)** And add the actual event handler.
 
 ```csharp
-private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e)
+private void tappedHandler(object sender, EventArgs e)
 {
-    if (e.State == Gesture.GestureState.Recognized)
-    {
-        var gesture = sender as TapGesture;
-        ITouchHit hit;
-        gesture.GetTargetHitResult(out hit);
-        var hit3d = hit as ITouchHit3D;
-        if (hit3d == null) return;
+    var gesture = sender as TapGesture;
+    ITouchHit hit;
+    gesture.GetTargetHitResult(out hit);
+    var hit3d = hit as ITouchHit3D;
+    if (hit3d == null) return;
 
-        Color color = new Color(Random.value, Random.value, Random.value);
-        var cube = Instantiate(CubePrefab) as Transform;
-        cube.parent = Container;
-        cube.name = "Cube";
-        cube.localScale = Vector3.one*Scale*cube.localScale.x;
-        cube.position = hit3d.Point + hit3d.Normal*2;
-        cube.renderer.material.color = color;
-    }
+    Color color = new Color(Random.value, Random.value, Random.value);
+    var cube = Instantiate(CubePrefab) as Transform;
+    cube.parent = Container;
+    cube.name = "Cube";
+    cube.localScale = Vector3.one*Scale*cube.localScale.x;
+    cube.position = hit3d.Point + hit3d.Normal*2;
+    cube.renderer.material.color = color;
 }
 ```
 
