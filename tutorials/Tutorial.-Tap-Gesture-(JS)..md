@@ -76,49 +76,35 @@ private var directions:Vector3[] = [
 
 ***
 
-**(9)** If you use **SendMessage** you don't need to subscribe to any events to get notified of a gesture's state changes. You just need to define a method called ```function OnGestureStateChanged(sender:Gesture):void``` which receives current gesture as a parameter.
+**(9)** If you use **SendMessage** you don't need to subscribe to any events to get notified when a tap is recognized. You just need to define a method called ```function OnTap(sender:Gesture):void``` which receives current gesture as a parameter.
 
 ***
 
-**(10)** Now let's add ```OnGestureStateChanged``` function.
+**(10)** Now let's add ```OnTap``` function.
 
-```js
-function OnGestureStateChanged(sender:Gesture):void
-{
-    // if gesture is recognized
-    if (sender.State == Gesture.GestureState.Recognized) {
-    }
-}
-```
-
-In the code the first thing we do is checking what state the gesture is in. As we mentioned before, we are interested in **Recognized** state. It means that our ```TapGesture``` recognized a tap.
+This function is called when TapGesture is recognized. All built-in gestures have special events which are dispatched when they are recognized. Also, you can define ```OnGestureStateChange``` function and check that the new state equals to GestureState.Recognized.
 [Read more about gestures and states](Gestures).  
 
-Full code for ```OnGestureStateChanged``` function will look like this:
-
 ```js
-function OnGestureStateChanged(sender:Gesture):void
+function OnTap(sender:Gesture):void
 {
-    // if gesture is recognized
-    if (sender.State == Gesture.GestureState.Recognized) {
-        // if we are not too small
-        if (transform.localScale.x > 0.05f)
+    // if we are not too small
+    if (transform.localScale.x > 0.05f)
+    {
+        var color:Color = new Color(Random.value, Random.value, Random.value);
+        // break this cube into 8 parts
+        for (var i:int = 0; i < 8; i++)
         {
-            var color:Color = new Color(Random.value, Random.value, Random.value);
-            // break this cube into 8 parts
-            for (var i:int = 0; i < 8; i++)
-            {
-                var obj:GameObject = Instantiate(gameObject) as GameObject;
-                var cube = obj.transform;
-                cube.parent = transform.parent;
-                cube.name = "Cube";
-                cube.localScale = 0.5f * transform.localScale;
-                cube.position = transform.TransformPoint(directions[i] / 4);
-                cube.rigidbody.AddForce(Power * Random.insideUnitSphere, ForceMode.VelocityChange);
-                cube.renderer.material.color = color;
-            }
-            Destroy(gameObject);
+            var obj:GameObject = Instantiate(gameObject) as GameObject;
+            var cube = obj.transform;
+            cube.parent = transform.parent;
+            cube.name = "Cube";
+            cube.localScale = 0.5f * transform.localScale;
+            cube.position = transform.TransformPoint(directions[i] / 4);
+            cube.rigidbody.AddForce(Power * Random.insideUnitSphere, ForceMode.VelocityChange);
+            cube.renderer.material.color = color;
         }
+        Destroy(gameObject);
     }
 }
 ```
@@ -158,29 +144,27 @@ We will need a cube prefab to clone, a container not to clog our scene hierarchy
 
 ***
 
-**(14)** If you use **SendMessage** you don't need to subscribe to any events to get notified of a gesture's state changes. You just need to define a method called ```function OnGestureStateChanged(sender:Gesture):void``` which receives current gesture as a parameter.
+**(14)** If you use **SendMessage** you don't need to subscribe to any events to get notified when a tap is recognized. You just need to define a method called ```function OnTap(sender:Gesture):void``` which receives current gesture as a parameter.
 
 ***
 
-**(15)** Now let's add ```OnGestureStateChanged``` function.
+**(15)** Now let's add ```OnTap``` function.
 
 ```js
-function OnGestureStateChanged(sender:Gesture):void
+function OnTap(sender:Gesture):void
 {
-    if (sender.State == Gesture.GestureState.Recognized) {
-        var hit:ITouchHit;
-        sender.GetTargetHitResult(hit);
-        var hit3d = hit as ITouchHit3D;
-        if (hit3d == null) return;
+    var hit:ITouchHit;
+    sender.GetTargetHitResult(hit);
+    var hit3d = hit as ITouchHit3D;
+    if (hit3d == null) return;
 
-        var color = new Color(Random.value, Random.value, Random.value);
-        var cube = Instantiate(CubePrefab) as Transform;
-        cube.parent = Container;
-        cube.name = "Cube";
-        cube.localScale = Vector3.one*Scale*cube.localScale.x;
-        cube.position = hit3d.Point + hit3d.Normal*2;
-        cube.renderer.material.color = color;
-    }
+    var color = new Color(Random.value, Random.value, Random.value);
+    var cube = Instantiate(CubePrefab) as Transform;
+    cube.parent = Container;
+    cube.name = "Cube";
+    cube.localScale = Vector3.one*Scale*cube.localScale.x;
+    cube.position = hit3d.Point + hit3d.Normal*2;
+    cube.renderer.material.color = color;
 }
 ```
 
