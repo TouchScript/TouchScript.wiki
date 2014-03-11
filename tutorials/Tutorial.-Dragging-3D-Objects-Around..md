@@ -34,35 +34,29 @@ public class Pan_Button : MonoBehaviour
 
     private void OnEnable()
     {
-        GetComponent<PressGesture>().StateChanged += pressStateChangeHandler;
-        GetComponent<ReleaseGesture>().StateChanged += releaseStateChangeHandler;
+        GetComponent<PressGesture>().Pressed += pressedHandler;
+        GetComponent<ReleaseGesture>().Released += releasedHandler;
     }
 
     private void OnDisable()
     {
-        GetComponent<PressGesture>().StateChanged -= pressStateChangeHandler;
-        GetComponent<ReleaseGesture>().StateChanged -= releaseStateChangeHandler;
+        GetComponent<PressGesture>().Pressed -= pressedHandler;
+        GetComponent<ReleaseGesture>().Released -= releasedHandler;
     }
 
-    private void releaseStateChangeHandler(object sender, GestureStateChangeEventArgs e)
+    private void releasedHandler(object sender, EventArgs e)
     {
-        if (e.State == Gesture.GestureState.Recognized)
-        {
-            transform.localPosition = new Vector3(0, startY, 0);
-        }
+        transform.localPosition = new Vector3(0, startY, 0);
     }
 
-    private void pressStateChangeHandler(object sender, GestureStateChangeEventArgs e)
+    private void pressedHandler(object sender, EventArgs e)
     {
-        if (e.State == Gesture.GestureState.Recognized)
-        {
-            transform.localPosition = new Vector3(0, startY - transform.localScale.y * .9f, 0);
-        }
+        transform.localPosition = new Vector3(0, startY - transform.localScale.y * .9f, 0);
     }
 }
 ```
 
-This code subscribes to *PressGesture* and *ReleaseGesture* to get notified of ```StateChanged``` events. And uses these events to move the button down (on press) and up (on release). 
+This code subscribes to *PressGesture* and *ReleaseGesture* to get notified when these gestures are recognized. And moves the button down (when pressed) and up (when released). 
 
 Press **Play** and try to click on buttons.
 
@@ -82,30 +76,27 @@ public class Pan_Object : MonoBehaviour
 
     private void OnEnable()
     {
-        transform.FindChild("Button").GetComponent<TapGesture>().StateChanged += tapStateChangeHandler;
+        transform.FindChild("Button").GetComponent<TapGesture>().Tapped += tapStateChangeHandler;
     }
 
     private void OnDisable()
     {
-        transform.FindChild("Button").GetComponent<TapGesture>().StateChanged -= tapStateChangeHandler;
+        transform.FindChild("Button").GetComponent<TapGesture>().Tapped -= tapStateChangeHandler;
     }
 	
-    void Update()
+    void Update ()
     {
         transform.localRotation = Quaternion.Lerp(transform.localRotation, targetRotation, .1f);
     }
 
-    private void tapStateChangeHandler(object sender, GestureStateChangeEventArgs e)
+    private void tapStateChangeHandler(object sender, EventArgs e)
     {
-        if (e.State == Gesture.GestureState.Recognized)
-        {
-            targetRotation = Quaternion.Euler(0, 90, 0) * targetRotation;
-        }
+        targetRotation = Quaternion.Euler(0, 90, 0) * targetRotation;
     }
 }
 ```
 
-This script gets *TapGesture* from **Button** and subscribes to its ```StateChanged``` event. So, when a user taps on the button this script rotates the object it is attached to.
+This script gets *TapGesture* from **Button** and subscribes to its ```Tapped``` event. So, when a user taps on the button this script rotates the object it is attached to.
 
 ## Moving objects around
 **(6)** Add **SimplePanGesture** and **Transformer2D** to the container object you added the last script to.
