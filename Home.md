@@ -56,6 +56,7 @@ _Want to ask a question about TouchScript? Use the official Unity Forum thread._
  - [Input sources](Input-Sources)
  - [Touch layers](Layers)
  - [Gestures](Gestures)
+ - [DPI and various devices](Display-Devices)
  - [Tutorials](Tutorials)
  - [How to Contribute](How-to-Contribute)  
  - [Version history](Version-History)
