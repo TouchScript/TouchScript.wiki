@@ -31,6 +31,50 @@ Now you can run the scene and click around the screen. You will see debug circle
 
 ***
 
-**(4)** Now let's create the following scene setup.
+**(4)** Now, let's add a *CameraLayer* to our camera. A camera layer is used to "see" which objects in the scene can be touched. If you don't add a layer to your scene, TouchScript will create one for you and put it on main camera.
+
+[Read more about layers.](Layers)
+
+## Creating the rings
+**(5)** Now let's create the following scene setup.
 
 ![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/1.png)
+
+You can see two nested objects called **Ring** and **Ring 2**. Both of them consist of stretched cubes with colliders.
+
+![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/2.png)
+
+We need colliders so that TouchScript could find out if any of the touches hit anything in the scene.
+
+***
+
+**(6)** Let's add **RotateGesture** and **Transformer2D** to **Ring**. **RotateGesture** interprets finger movements as a rotation and sense appropriate events which **Transformer2D** listens to and applies rotation to the game object.
+
+Make sure that you configure **RotateGesture** like it's shown on the screenshot.
+
+![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/3.png)
+
+We need *Rotation Threshold* to be set to *0* to start this gesture right when the user rotates an object a bit. This will be relevant later when we add gestures to the pink ring to make this gesture start earlier if only the cyan ring is affected. Also, make sure that you set *Projection Type* to *Local* and *Projection Normal* to *(0, 0, 1)*. This way we are telling the gesture that it must rotate around Z axis in local coordinates.
+
+Press **Play** and try to rotate the cyan ring. You can do this with [MouseInput](MouseInput) second touch simulator which can be activated by pressing and holding ALT key.
+
+***
+
+**(7)** Now let's add **ScaleGesture**. Set its parameters as following:
+
+![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/4.png)
+
+If you now press **Play** you will see that **ScaleGesture** rarely works (if at all). Try changing **RotateGesture**'s *Rotation Threshold* to something like 3 and you'll see that now **ScaleGesture** works more often. Anyway, if one of them starts another one will never be recognized while the first one is still active.
+
+***
+
+**(8)** Do the same with the outer ring. Make sure that you set all the parameters as on the following image.
+
+![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/5.png)
+
+## Making gestures friendly
+**(9)** To make **RotateGesture** work with **ScaleGesture** simultaneously we need to tell TouchScript that these gestures are friendly. In Unity IDE you can do this just by dragging one gesture to another one's **Friendly Gestures** list.
+
+If you do this you will see that both of them now have each other in their **Friendly Gestures** lists. Do the same with the other ring, press **Play** and try to scale and rotate the objects at the same time.
+
+![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/6.png)
