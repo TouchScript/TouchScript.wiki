@@ -1,5 +1,3 @@
-> Warning, this page is about TouchScript version 5.
-
 ## Installing TouchScript
 So, you downloaded TouchScript.unitypackage from Github or from Asset Store. It's time to import it and check out what's inside:
 - **Packages**  
