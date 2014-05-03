@@ -78,3 +78,10 @@ If you now press **Play** you will see that **ScaleGesture** rarely works (if at
 If you do this you will see that both of them now have each other in their **Friendly Gestures** lists. Do the same with the other ring, press **Play** and try to scale and rotate the objects at the same time.
 
 ![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/6.png)
+
+## Conclusion
+Though in TouchScript every gesture tryes to work alone you can make them work together making them **Friendly**.
+
+And this is not the only interesting part of this tutorial. Try to scale and rotate having one touch on the inner ring and another one on the outer ring. You will see that it works just fine because the inner ring is a child of the outer one.
+
+Working in Unity transform hierarchy — this is what makes TouchScript so powerful.
