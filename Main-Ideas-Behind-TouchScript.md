@@ -1,5 +1,3 @@
-> Warning, this page is about TouchScript version 5.
-
 **TouchScript** was developed by Valentin Simonov at [Interactive Lab](http://interactivelab.ru) to:
  - Provide a reliable way to code multitouch interfaces on various devices.
  - Unify different input methods.
