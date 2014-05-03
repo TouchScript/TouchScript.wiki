@@ -1,5 +1,3 @@
-> Warning, this page is about TouchScript version 5.
-
 1. [Something doesn't work or you are getting errors](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-1-something-doesnt-work)
 2. [Touch input](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-2-touch-input)
 3. [Working with gestures](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-3-working-with-gestures)
