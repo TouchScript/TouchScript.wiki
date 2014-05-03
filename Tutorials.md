@@ -3,6 +3,8 @@
 This tutorial covers how to set up TouchScript and how to use [Tap Gesture](Gestures).
 - [Dragging 3D Objects Around (C#)](Tutorial.-Dragging-3D-Objects-Around.)  
 In this tutorial you will learn how to use *PanGesture* in an hierarchy of objects.
+- [Friendly Gestures (C#)](Tutorial.-Friendly-Gestures.)  
+In this tutorial you will learn how to use *PanGesture* in an hierarchy of objects.
 
 ## Advanced Tutorials
 - [Writing a Custom Gesture](Tutorial.-Writing-a-Custom-Gesture.)  
