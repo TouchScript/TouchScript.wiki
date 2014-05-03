@@ -1,5 +1,3 @@
-> Warning, this page is about TouchScript version 5.
-
 ## Basic Tutorials  
 - [Tap Gesture (C#)](Tutorial.-Tap-Gesture.) / [Tap Gesture (JS)](Tutorial.-Tap-Gesture-(JS).)  
 This tutorial covers how to set up TouchScript and how to use [Tap Gesture](Gestures).
