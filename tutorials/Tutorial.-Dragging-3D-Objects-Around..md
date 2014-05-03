@@ -29,7 +29,7 @@ But it's a good practice to specify and configure inputs beforehand.
 Now you can run the scene and click around the screen. You will see debug circles where your touches land.  
 *In a new version touch circles may be different.*
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/4.png)
+![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Dragging-3D-Objects-Around/5.png)
 
 > Note: you can simulate multitouch input with [mouse](MouseInput) by pressing and holding **ALT** while clicking on the screen.
 
