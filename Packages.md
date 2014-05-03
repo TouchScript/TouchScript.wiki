@@ -1,5 +1,3 @@
-> Warning, this page is about TouchScript version 5.
-
 **TouchScript** can be used on various devices.  
 
 For these devices special _Input Sources_ are created. Some of them require **Unity Pro**, others are not supported on specific platforms. That's why we have packages for each platform. They share most of the code but don't contain stuff which will ultimately break your project (if they do — it's a bug and please report it).  
