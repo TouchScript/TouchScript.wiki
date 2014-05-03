@@ -1,15 +1,18 @@
 > Warning, this page is about TouchScript version 5.
 
-1. [Something doesn't work](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-1-something-doesnt-work)
+1. [Something doesn't work or you are getting errors](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-1-something-doesnt-work)
 2. [Touch input](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-2-touch-input)
 3. [Working with gestures](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-3-working-with-gestures)
 
 ## 1. Something doesn't work
-#### 1. Build fails in Unity Free or when current build target is set to Windows Store/Windows Phone.
+#### 1. I'm getting this error all the time: No camera layers. Adding one for the main camera.
+This is not an error. It's just a warning that you don't have any camera layers in the scene and one was created automatically.
+
+#### 2. Build fails in Unity Free or when current build target is set to Windows Store/Windows Phone.
 Make sure that you don't have any other DLLs in _TouchScript/Plugins_ folder except **TouchScript.dll**.  
 Other DLLs may contain code which is not supported by **Unity Free** or selected build targets.
 
-#### 2. TUIO/Windows 7/iOS (multi)touch doesn't work.
+#### 3. TUIO/Windows 7/iOS (multi)touch doesn't work.
 Make sure that you have an appropriate input source in the scene.  
 To receive TUIO messages you need [TUIOInput](TUIOInput), for touch input to work in Windows you need [Win7TouchInput](Windows-Inputs) or [Win8TouchInput](Windows-Inputs). And for a mobile device to work you need to have [MobileInput](MobileInput).
 
