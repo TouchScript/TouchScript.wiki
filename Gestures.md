@@ -1,12 +1,14 @@
 In TouchScript all gesture recognition is done by objects which inherit from [Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Gesture.cs) class.  
 Gestures are **Monobehaviours**, they are attached to **GameObjects** in scene and they receive touch input from [TouchManager](TouchManager).
 
+In other words if you want an object to react to taps attach **TapGesture** to it.
+
 ## What is a Gesture
 A gesture can be either discrete or continuous. 
 
-**Discrete** gestures are recognized and immediately reset afterwards. An example of a discrete gesture is tap gesture. Which fires when user taps an object.
+**Discrete** gestures are recognized and immediately reset afterwards. An example of a discrete gesture is TapGesture. Which fires when user taps an object.
 
-**Continuous** gestures continue to send events when they are recognized. An example of a continuous gesture is pan gesture. It begins when movement starts and continues to dispatch delta changes afterwards.
+**Continuous** gestures continue to send events when they are recognized. An example of a continuous gesture is PanGesture. It begins when movement starts and continues to dispatch delta changes afterwards.
 
 A gesture is a state machine. It gets touch input and changes state when it recognizes the pattern it was made to recognize. A gesture can be in one of the following states:
 - **Possible** — gesture is possible and hasn't recognized its pattern yet,
@@ -19,28 +21,8 @@ A gesture is a state machine. It gets touch input and changes state when it reco
 
 If you want to know more about how gestures work, please read [this article](The-Journey-of-a-Touch-Point).
 
-## Gestures bundled with TouchScript
-TouchScript includes the following gestures.
-
-**DISCRETE**:
-
-1. [Tap Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/TapGesture.cs) (discrete) — recognizes a single/double/tripple tap.
-1. [Press Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/PressGesture.cs) (discrete) — recognizes when a user presses an object, i.e. when the first touch lands on it. *Is automatically friendly with any other gesture*.
-1. [Release Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/ReleaseGesture.cs) (discrete) — recognizes when a user releases an object, i.e. when the last touch is lifted off. *Is automatically friendly with any other gesture*.
-1. [LongPress Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/LongPressGesture.cs) (discrete) — recognizes when a user holds touches on an object for a specific time interval.
-1. [Flick Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/FlickGesture.cs) (discrete) — recognizes a flick gesture in any direction.
-
-**CONTINUOUS:**
-
-1. [Meta Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/MetaGesture.cs) (continuous) — redispatches all touch events for an object it is attached to as separate events. If you are considering to use *MetaGesture* it's usually better to create a custom gesture instead.
-1. [Simple Pan Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimplePanGesture.cs)  / [Pan Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/PanGesture.cs)  (continuous) — recognizes a pan gesture.
-1. [Simple Scale Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimpleScaleGesture.cs) / [Scale Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/ScaleGesture.cs)(continuous) — recognizes a scale gesture.
-1. [Simple Rotate Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimpleScaleGesture.cs) / [Rotate Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/ScaleGesture.cs) (continuous) — recognizes a rotate gesture.
-
-While _PanGesture_, _ScaleGesture_ and _RotateGesture_ divide points into clusters and work with clusters' centers, which is good strategy on large touch devices, for small or mobile devices you should use their *Simple* variants. _SimplePanGesture_, _SimpleScaleGesture_ and _SimpleRotateGesture_ use only first two touches to perform their operations saving on some unnecessary calculations.
-
 ## Working with gestures
-When you add a **Gesture** to a **GameObject**, next you need to subscribe to its ```StateChanged``` event.
+After you add a **Gesture** to a **GameObject**, you should subscribe to its events. Most gestures have special events or send named messages when they are recognized. Also all of them dispatch ```StateChanged``` events. 
 
 - If you use **C#** you just add an event handler like this:  
 ```gesture.StateChanged += gestureStateChangedHandler;```.  
@@ -49,27 +31,47 @@ Where the handler method must have the following signature:
 ```GestureStateChangeEventArgs``` has *State* and *PreviousState* properties.
 - If you use **UnityScript**, first, you need to make sure that **Use SendMessage** check box is checked on the gesture. After that you need to declare a method in your script with signature ```OnGestureStateChanged(sender:Gesture):void``` which will be called every time the gesture changes state. To find out the current state use ```sender.State``` property.
 
+But if you are using a specific gesture, for example **TapGesture**, you can use its **Tapped** event which is essentially the same as _Gesture.GestureState.Recognized_ but easier to remember. Or if you are using _UnityScript_ you can listen to **OnTap** message.
+
 Example code:
 
 ```csharp
 private void OnEnable()
 {
-    GetComponent<TapGesture>().StateChanged += tapStateChangedHandler;
+    GetComponent<TapGesture>().Tapped += tappedHandler;
 }
 
 private void OnDisable()
 {
-    GetComponent<TapGesture>().StateChanged -= tapStateChangedHandler;
+    GetComponent<TapGesture>().Tapped -= tappedHandler;
 }
 
-private void tapStateChangedHandler(object sender, GestureStateChangeEventArgs e)
+private void tappedHandler(object sender, EventArgs e)
 {
-    if (e.State == Gesture.GestureState.Recognized)
-    {
-    }
 }
 ```
-For more info about handling state changes look at [Tutorials section](Tutorials).
+
+For more info about handling gesture events look at [Tutorials section](Tutorials).
+
+## Gestures bundled with TouchScript
+TouchScript includes the following gestures.
+
+**DISCRETE**:
+
+1. [Tap Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/TapGesture.cs) / Events: _Tapped_ / Messages: _OnTap_ / recognizes a single/double/triple tap.
+1. [Press Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/PressGesture.cs) / Events: _Pressed_ / Messages: _OnPress_ / recognizes when a user presses an object, i.e. when the first touch lands on it. *Is automatically friendly with any other gesture*.
+1. [Release Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/ReleaseGesture.cs) / Events: _Released_ / Messages: _OnRelease_ / recognizes when a user releases an object, i.e. when the last touch is lifted off. *Is automatically friendly with any other gesture*.
+1. [LongPress Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/LongPressGesture.cs) / Events: _LongPressed_ / Messages: _OnLongPress_ / recognizes when a user holds touches on an object for a specific time interval.
+1. [Flick Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/FlickGesture.cs) / Events: _Flicked_ / Messages: _OnFlick_ / recognizes a flick gesture in any direction.
+
+**CONTINUOUS:**
+
+1. [Simple Pan Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimplePanGesture.cs)  / [Pan Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/PanGesture.cs) / Events: _PanStarted_, _Panned_, _PanCompleted_ / Messages: _OnPanStart_, _OnPan_, _OnPanComplete_ / recognizes a pan gesture.
+1. [Simple Scale Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimpleScaleGesture.cs) / [Scale Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/ScaleGesture.cs)/ Events: _ScaleStarted_, _Scaled_, _ScaleCompleted_ / Messages: _OnScaleStart_, _OnScale_, _OnScaleComplete_ / recognizes a scale gesture.
+1. [Simple Rotate Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimpleScaleGesture.cs) / [Rotate Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/ScaleGesture.cs) / Events: _RotateStarted_, _Rotated_, _RotateCompleted_ / Messages: _OnRotateStart_, _OnRotate_, _OnRotateComplete_ / recognizes a rotate gesture.
+1. [Meta Gesture](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Gestures/MetaGesture.cs) / Events: _TouchBegan_, _TouchMoved_, _TouchEnded_, _TouchCancelled_ / Messages: _OnTouchBegan_, _OnTouchMoved_, _OnTouchEnded_, _OnTouchCancelled_ / redispatches all touch events for an object it is attached to as separate events. If you are considering to use *MetaGesture* it's usually better to create a custom gesture instead.
+
+While _PanGesture_, _ScaleGesture_ and _RotateGesture_ divide points into clusters and work with clusters' centers, which is good strategy on large touch devices, for small or mobile devices you should use their *Simple* variants. _SimplePanGesture_, _SimpleScaleGesture_ and _SimpleRotateGesture_ use only first two touches to perform their operations saving on some unnecessary calculations.
 
 ## Making gestures work together
 Usually when a gesture recognizes it stops all other gestures on the same GameObject from recognizing. The gesture which starts first gets exclusive rights. It's a good way to make sure that, for example, Pan Gesture stops Tap Gesture from recognizing.
