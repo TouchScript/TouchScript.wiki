@@ -4,7 +4,8 @@
 
 **TouchScript** is a multitouch library for Unity. Inspired by iOS, **TouchScript** makes handling complex gesture interactions on any touch surface much easier. 
 
-> Warning! [Please read before upgrading](https://github.com/InteractiveLab/TouchScript/wiki/Upgrading).
+> Warning! [Please read before upgrading](https://github.com/InteractiveLab/TouchScript/wiki/Upgrading).  
+> Please ask all questions on [the Forum](http://touchprefab.com/index.php).
 
 ## Features
 - **Supports many touch input methods starting from smartphones to giant touch surfaces: Windows 7/8 touch, mobile (iOS, Android, Windows Store/Windows Phone), TUIO, mouse.**
@@ -48,6 +49,8 @@ _If you prefer to build everything from sources or you want to modify the librar
 _Some of the questions have been already asked multiple times. Check if yours is in the list._
  - [Up-to-date Unity documentation](http://interactivelab.github.io/TouchScript/docs/Index.html)  
 _Complete up-to-date generated docs with all public API annotated._
+ - [Official Forum](http://touchprefab.com/index.php)  
+_Discuss everything related to Unity multitouch._
  - [Issues](https://github.com/InteractiveLab/TouchScript/issues)  
 _Found a bug? Got a feature request? Feel free to post it in Issues._
  - [Unity Forum Thread](http://forum.unity3d.com/threads/172955-TouchScript-%97-multi-touch-library-for-Unity-RELEASED)  
