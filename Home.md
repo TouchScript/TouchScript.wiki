@@ -50,11 +50,9 @@ _Some of the questions have been already asked multiple times. Check if yours is
  - [Up-to-date Unity documentation](http://interactivelab.github.io/TouchScript/docs/Index.html)  
 _Complete up-to-date generated docs with all public API annotated._
  - [Official Forum](http://touchprefab.com/index.php)  
-_Discuss everything related to Unity multitouch._
+_Want to ask a question about TouchScript? Use the official Forum._
  - [Issues](https://github.com/InteractiveLab/TouchScript/issues)  
-_Found a bug? Got a feature request? Feel free to post it in Issues._
- - [Unity Forum Thread](http://forum.unity3d.com/threads/172955-TouchScript-%97-multi-touch-library-for-Unity-RELEASED)  
-_Want to ask a question about TouchScript? Use the official Unity Forum thread._
+_Found a bug? Got a feature request? Feel free to post it in Issues._  
 
 ## TOC
  - [Main ideas behind TouchScript](Main-Ideas-Behind-TouchScript)
