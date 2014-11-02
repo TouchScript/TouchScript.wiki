@@ -10,11 +10,17 @@ Every layer from top to bottom is asked whether a new touch hits anything in thi
 Right now TouchScript has the following layers:
 - **CameraLayer** which handles 3d objects with 3d colliders,
 - **CameraLayer2D** which handles 2d objects with 2d colliders,
+- **FullscreenLayer** which attaches to a camera and represents a fullscreen plane parallel to camera's display plane,
 - **ScaleformLayer** which reroutes touches to overlay Flash interface.
 
-If when the game starts there are no layers in the scene a *CameraLayer* is created and assigned to ```Camera.main```.
-
 You can create layers manually in the Editor and change their ordering using [TouchManager](TouchManager) component or using ```ITouchManager.ChangeLayerIndex(int at, int to);``` method from your scripts.
+
+## Order and instantiation logic
+Sometimes it's important to understand how layers you create manually or from a script register themselves with the system. When a scene starts events happen in this order:
+- (Awake) Everything defined (and manually sorted) on TouchManager component is registered.
+- (EndOfFrame) All layers try to register themselves. Nothing happens if they were already registered in appropriate order by TouchManager.
+- (NextFrame) TouchManager looks for all unregistered layers and adds them.
+- If after this there are no layers in the scene, a *CameraLayer* is created and assigned to ```Camera.main```.
 
 ## Implementing your own layer
 If you want to implement your own layer you can use [CameraLayer](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/Layers/CameraLayer.cs) as example.
