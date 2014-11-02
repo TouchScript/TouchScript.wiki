@@ -17,9 +17,9 @@ You can create layers manually in the Editor and change their ordering using [To
 
 ## Order and instantiation logic
 Sometimes it's important to understand how layers you create manually or from a script register themselves with the system. When a scene starts events happen in this order:
-- (Awake) Everything defined (and manually sorted) on TouchManager component is registered.
-- (EndOfFrame) All layers try to register themselves. Nothing happens if they were already registered in appropriate order by TouchManager.
-- (NextFrame) TouchManager looks for all unregistered layers and adds them.
+- (OnEnable) Everything defined (and manually sorted) on TouchManager component is registered in correct order.
+- (EndOfFrame) All layers try to register themselves. Nothing happens if they were already registered in appropriate order by TouchManager. Order here is undefined.
+- (NextFrame) TouchManager looks for all unregistered layers and adds them in undefined order.
 - If after this there are no layers in the scene, a *CameraLayer* is created and assigned to ```Camera.main```.
 
 ## Implementing your own layer
