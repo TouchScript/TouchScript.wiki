@@ -24,12 +24,7 @@ _Stuff which is not part of core sources but is needed for some specific functio
 _Build scripts, Unity projects for different platforms, examples._
 
 ## Building TouchScript
-First of all (as you might already noticed) you will need to provide _UnityEngine.dll_ and _UnityEditor.dll_ by copying them to _Lib_ folder. Visual Studio solution is configured to look for them in this folder, and it would be a really bad idea to commit these DLLs into the repository.
-
-If you are on Windows you can find these DLLs here: _c:\Program Files (x86)\Unity\Editor\Data\Managed\_.  
-On OS X they should be here: _/Applications/Unity/Unity.app/Contents/Frameworks/Managed/_.
-
-The main Visual Studio solution is called **TouchScript.sln** and resides in the project's root. To build TouchScript you can either use this solution or _build script_ at _UnityPackages/build.sh_ which also copies examples from _UnityPackages/TouchScript_ project.
+[Building TouchScript](Building-TouchScript)
 
 ## How does TouchScript Work?
 If you want to know how TouchScript internals work we got several documents just for you:
