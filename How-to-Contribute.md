@@ -21,7 +21,7 @@ _Various additional input sources TouchScript supports._
 - **TouchScript.Other**  
 _Stuff which is not part of core sources but is needed for some specific functionality._
 - **UnityPackages**  
-_Build scripts, Unity projects for different platforms, examples._
+_Unity projects for different platforms, examples._
 
 ## Building TouchScript
 [Building TouchScript](Building-TouchScript)
