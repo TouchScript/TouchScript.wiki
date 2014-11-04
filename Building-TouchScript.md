@@ -21,5 +21,5 @@ or to update the script accordingly.
 Examples are stored in _UnityPackages/TouchScript_ project. All other projects are set to ignore _Examples_ folder. To build packages you need to sync all projects in _UnityPackages_ folder with _TouchScript_ project. This is done using **/sync.sh** script.
 
 ## Packaging
-Use **/package.sh** to package individual projects.
+Use **/package.sh** to package individual projects.  
 Usage: ```package.sh <project folder> <package path> <examples package path>```
