@@ -1,4 +1,4 @@
-**TouchScript** was originally developed in _ActionScript 3_ for Flash, rewritten from scratch in _C#_ for Unity and at the moment Unity branch is where most of the development takes place. [AS3 version of TouchScript](https://github.com/InteractiveLab/TouchScript.as3) is much behind but is used as a way to integrate Scaleform as a touch layer.
+**TouchScript** was originally developed in _ActionScript 3_ for Flash, rewritten from scratch in _C#_ for Unity and at the moment Unity branch is where most of the development takes place. [AS3 version of TouchScript](https://github.com/TouchScript/TouchScript.as3) is much behind but is used as a way to integrate Scaleform as a touch layer.
 - [Read more about layers](Layers),
 - [Read more about Scaleform](Scaleform).
 

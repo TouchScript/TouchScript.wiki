@@ -7,7 +7,7 @@ This page contains everything you should know to build **TouchScript** and start
 ## Project Structure
 The project is split into several sub-projects and sections.
 
-When you first clone the repository (and we recommend to use current [develop branch](https://github.com/InteractiveLab/TouchScript/tree/develop) to be up-to-date with ongoing development) you will see the following folder structure:
+When you first clone the repository (and we recommend to use current [develop branch](https://github.com/TouchScript/TouchScript/tree/develop) to be up-to-date with ongoing development) you will see the following folder structure:
 - **Docs**  
 _Sources to generate docs._
 - **Lib**  

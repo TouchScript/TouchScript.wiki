@@ -1,6 +1,6 @@
 In this tutorial you will learn how to make gestures work together.
 
-If you read more about [Gestures](https://github.com/InteractiveLab/TouchScript/wiki/Gestures) you will learn that they are just state machines fighting for touch points. Usually when a gesture recognizes it stops all other gestures on the same GameObject from recognizing. The gesture which starts first gets exclusive rights. It's a good way to make sure that, for example, Pan Gesture stops Tap Gesture from recognizing.
+If you read more about [Gestures](https://github.com/TouchScript/TouchScript/wiki/Gestures) you will learn that they are just state machines fighting for touch points. Usually when a gesture recognizes it stops all other gestures on the same GameObject from recognizing. The gesture which starts first gets exclusive rights. It's a good way to make sure that, for example, Pan Gesture stops Tap Gesture from recognizing.
 
 But sometimes you want two or more gestures work together. Such gestures are called Friendly within the library. Let's see how to work with friendly gestures.
 
@@ -14,18 +14,18 @@ But sometimes you want two or more gestures work together. Such gestures are cal
 > Note: if you don't add any input, when you run a scene MouseInput or MobileInput will be added automatically.  
 But it's a good practice to specify and configure inputs beforehand.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/2.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/2.png)
 
 ***
 
 **(3)** Add *TouchScript/Prefabs/Touch Debugger* prefab to visualize your touches on the screen.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/3.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/3.png)
 
 Now you can run the scene and click around the screen. You will see debug circles where your touches land.  
 *In a new version touch circles may be different.*
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Dragging-3D-Objects-Around/5.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Dragging-3D-Objects-Around/5.png)
 
 > Note: you can simulate multitouch input with [mouse](MouseInput) by pressing and holding **ALT** while clicking on the screen.
 
@@ -38,11 +38,11 @@ Now you can run the scene and click around the screen. You will see debug circle
 ## Creating the rings
 **(5)** Now let's create the following scene setup.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/1.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Friendly-Gestures/1.png)
 
 You can see two nested objects called **Ring** and **Ring 2**. Both of them consist of stretched cubes with colliders.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/2.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Friendly-Gestures/2.png)
 
 We need colliders so that TouchScript could find out if any of the touches hit anything in the scene.
 
@@ -52,7 +52,7 @@ We need colliders so that TouchScript could find out if any of the touches hit a
 
 Make sure that you configure **RotateGesture** like it's shown on the screenshot.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/3.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Friendly-Gestures/3.png)
 
 We need *Rotation Threshold* to be set to *0* to start this gesture right when the user rotates an object a bit. This will be relevant later when we add gestures to the pink ring to make this gesture start earlier if only the cyan ring is affected. Also, make sure that you set *Projection Type* to *Local* and *Projection Normal* to *(0, 0, 1)*. This way we are telling the gesture that it must rotate around Z axis in local coordinates.
 
@@ -62,7 +62,7 @@ Press **Play** and try to rotate the cyan ring. You can do this with [MouseInput
 
 **(7)** Now let's add **ScaleGesture**. Set its parameters as following:
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/4.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Friendly-Gestures/4.png)
 
 If you now press **Play** you will see that **ScaleGesture** rarely works (if at all). Try changing **RotateGesture**'s *Rotation Threshold* to something like 3 and you'll see that now **ScaleGesture** works more often. Anyway, if one of them starts another one will never be recognized while the first one is still active.
 
@@ -70,14 +70,14 @@ If you now press **Play** you will see that **ScaleGesture** rarely works (if at
 
 **(8)** Do the same with the outer ring. Make sure that you set all the parameters as on the following image.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/5.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Friendly-Gestures/5.png)
 
 ## Making gestures friendly
 **(9)** To make **RotateGesture** work with **ScaleGesture** simultaneously we need to tell TouchScript that these gestures are friendly. In Unity IDE you can do this just by dragging one gesture to another one's **Friendly Gestures** list.
 
 If you do this you will see that both of them now have each other in their **Friendly Gestures** lists. Do the same with the other ring, press **Play** and try to scale and rotate the objects at the same time.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Friendly-Gestures/6.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Friendly-Gestures/6.png)
 
 ## Conclusion
 Though in TouchScript every gesture tryes to work alone you can make them work together making them **Friendly**.

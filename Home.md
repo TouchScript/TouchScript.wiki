@@ -1,10 +1,10 @@
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/images/dvfu.jpg)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/images/dvfu.jpg)
 
 ## TouchScript — multitouch library for Unity
 
 **TouchScript** is a multitouch library for Unity. Inspired by iOS, **TouchScript** makes handling complex gesture interactions on any touch surface much easier. 
 
-> Warning! [Please read before upgrading](https://github.com/InteractiveLab/TouchScript/wiki/Upgrading).  
+> Warning! [Please read before upgrading](https://github.com/TouchScript/TouchScript/wiki/Upgrading).  
 > Please ask all questions on [the Forum](http://touchprefab.com/index.php).
 
 ## Features
@@ -47,11 +47,11 @@ _If you prefer to build everything from sources or you want to modify the librar
 
  - [FAQ](FAQ)  
 _Some of the questions have been already asked multiple times. Check if yours is in the list._
- - [Up-to-date Unity documentation](http://interactivelab.github.io/TouchScript/docs/Index.html)  
+ - [Up-to-date Unity documentation](http://TouchScript.github.io/TouchScript/docs/Index.html)  
 _Complete up-to-date generated docs with all public API annotated._
  - [Official Forum](http://touchprefab.com/index.php)  
 _Want to ask a question about TouchScript? Use the official Forum._
- - [Issues](https://github.com/InteractiveLab/TouchScript/issues)  
+ - [Issues](https://github.com/TouchScript/TouchScript/issues)  
 _Found a bug? Got a feature request? Feel free to post it in Issues._  
 
 ## TOC

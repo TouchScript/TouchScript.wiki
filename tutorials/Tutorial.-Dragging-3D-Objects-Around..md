@@ -3,7 +3,7 @@ In this tutorial you will learn how to use *PanGesture* to move 3D objects in tr
 ## Preparing the scene
 **(1)** First, we will need a new scene. At the end the scene should look like this: 3 floating objects with green buttons (instances of the same prefab), *Touch Debugger* and 2 input sources.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Dragging-3D-Objects-Around/1.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Dragging-3D-Objects-Around/1.png)
 
 We are going to make these objects interactive, but first let's add necessary TouchScript objects.
 
@@ -18,18 +18,18 @@ We are going to make these objects interactive, but first let's add necessary To
 > Note: if you don't add any input, when you run a scene MouseInput or MobileInput will be added automatically.  
 But it's a good practice to specify and configure inputs beforehand.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/2.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/2.png)
 
 ***
 
 **(4)** Add *TouchScript/Prefabs/Touch Debugger* prefab to visualize your touches on the screen.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/3.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/3.png)
 
 Now you can run the scene and click around the screen. You will see debug circles where your touches land.  
 *In a new version touch circles may be different.*
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Dragging-3D-Objects-Around/5.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Dragging-3D-Objects-Around/5.png)
 
 > Note: you can simulate multitouch input with [mouse](MouseInput) by pressing and holding **ALT** while clicking on the screen.
 
@@ -37,14 +37,14 @@ Now you can run the scene and click around the screen. You will see debug circle
 
 **(5)** Now, let's add a *CameraLayer* to our camera. A camera layer is used to "see" which objects in the scene can be touched. If you don't add a layer to your scene, TouchScript will create one for you and put it on main camera.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Dragging-3D-Objects-Around/2.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Dragging-3D-Objects-Around/2.png)
 
 [Read more about layers.](Layers)
 
 ## Creating a button
 **(6)** Let's create a simple 3D button which reacts on touches. For this purpose we will need three gestures: *PressGesture*, *ReleaseGesture* and *TapGesture*. Add them to a green button you created earlier.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Dragging-3D-Objects-Around/3.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Dragging-3D-Objects-Around/3.png)
 
 ***
 
@@ -131,7 +131,7 @@ This script gets *TapGesture* from **Button** and subscribes to its ```Tapped```
 ## Moving objects around
 **(9)** Add **SimplePanGesture** and **Transformer2D** to the container object you added the last script to.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Dragging-3D-Objects-Around/4.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Dragging-3D-Objects-Around/4.png)
 
 Notice *SimplePanGesture's* properties. You need to set **Projection Type** to **Global** and **Projection Normal** to **(0, 1, 0)**. This is the direction of normal vector of the plane the object will move in 3D space. *Global Projection Type* means that the normal vector is in world coordinates. The other options are: *Local* and *Camera*.
 

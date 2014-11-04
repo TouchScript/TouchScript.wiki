@@ -8,7 +8,7 @@ If you are more comfortable with **UnityScript (JS)** please read the same tutor
 ## Preparing the scene
 **(1)** First of all we need to create a new scene. You will need a plane with a collider, a camera, directional light and a cube with ```BoxCollider``` and ```Rigidbody``` attached to it.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/1.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/1.png)
 
 ***
 
@@ -21,18 +21,18 @@ If you are more comfortable with **UnityScript (JS)** please read the same tutor
 > Note: if you don't add any input, when you run a scene MouseInput or MobileInput will be added automatically.  
 But it's a good practice to specify and configure inputs beforehand.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/2.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/2.png)
 
 ***
 
 **(4)** Add *TouchScript/Prefabs/Touch Debugger* prefab to visualize your touches on the screen.
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/3.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/3.png)
 
 Now you can run the scene and click around the screen. You will see debug circles where your touches land.  
 *In a new version touch circles may be different.*
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/4.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/4.png)
 
 > Note: you can simulate multitouch input with [mouse](MouseInput) by pressing and holding **ALT** while clicking on the screen.
 
@@ -40,14 +40,14 @@ Now you can run the scene and click around the screen. You will see debug circle
 
 **(5)** Now we can add [TapGesture](Gestures) to the cube to make it interactive. Select the cube and either go to *Component / TouchScript / Gestures / Tap Gesture* or press *Add Component* button and type ```Tap Gesture```. When you add tap gesture your cube should look like this:
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/5.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/5.png)
 
 Please refer to [the manual](Gestures) to find out what all these parameters mean.
 
 ***
 
 **(6)** Create a new script, we called it ```Tap_Breaker```. Attach it to the cube and open in an IDE.  
-Please open the script's code from this repository and follow along: [Tap_Breaker.cs](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Tap/Scripts/Tap_Breaker.cs).
+Please open the script's code from this repository and follow along: [Tap_Breaker.cs](https://github.com/TouchScript/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Tap/Scripts/Tap_Breaker.cs).
 
 ***
 
@@ -128,7 +128,7 @@ The code just replaces our cube with 8 smaller cubes and applies random forces t
 
 Now you can run your scene and try clicking the cubes. You will probably end up with something like this:
 
-![](https://raw.github.com/wiki/InteractiveLab/TouchScript/tutorials/images/Tap-Gesture/6.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/6.png)
 
 > Note: the scene will work fine with multitouch input. You can either publish it to a mobile device or [use your phone/tablet to test it remotely](Testing-multitouch-on-a-PC).
 
@@ -141,7 +141,7 @@ There are situations when you don't only want to know that a user tapped an obje
 ***
 
 **(12)** Create a new script, we called it ```Tap_Spawner```. Add it to your plane. Open the script in an IDE.  
-Please open the script's code from this repository and follow along: [Tap_Spawner.cs](https://github.com/InteractiveLab/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Tap/Scripts/Tap_Spawner.cs).
+Please open the script's code from this repository and follow along: [Tap_Spawner.cs](https://github.com/TouchScript/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Tap/Scripts/Tap_Spawner.cs).
 
 ***
 

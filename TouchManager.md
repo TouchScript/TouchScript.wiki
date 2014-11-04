@@ -1,5 +1,5 @@
-All touch input handling in TouchScript is done by an internal object implementing [ITouchManager](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/ITouchManager.cs) interface.  
-Your code can get this instance via [TouchManager](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/TouchManager.cs)'s static property ```TouchManager.Instance```.
+All touch input handling in TouchScript is done by an internal object implementing [ITouchManager](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/ITouchManager.cs) interface.  
+Your code can get this instance via [TouchManager](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/TouchManager.cs)'s static property ```TouchManager.Instance```.
 
 ## Configuring touch input in your scene
 **TouchManager** is a **MonoBehaviour**, so you can place it in your scene.  

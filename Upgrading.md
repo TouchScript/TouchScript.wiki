@@ -1,6 +1,6 @@
 Before upgrading you might want to read:
 - [TouchScript version numbers](Versions),
-- [Change log](https://github.com/InteractiveLab/TouchScript/releases).
+- [Change log](https://github.com/TouchScript/TouchScript/releases).
 
 ## Upgrading to 5.2
 **TouchScript** version 5.2 works only with Unity 4.5. Make sure that you have an appropriate version.

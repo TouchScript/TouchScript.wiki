@@ -1,4 +1,4 @@
-Every [Input Source](Input-Sources) has a [CoordinatesRemapper](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/InputSources/IInputSource.cs) property which allows you to add an object implementing [ICoordinatesRemapper](https://github.com/InteractiveLab/TouchScript/blob/develop/TouchScript/InputSources/ICoordinatesRemapper.cs) interface to change touch positions before they go into the system.
+Every [Input Source](Input-Sources) has a [CoordinatesRemapper](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/InputSources/IInputSource.cs) property which allows you to add an object implementing [ICoordinatesRemapper](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/InputSources/ICoordinatesRemapper.cs) interface to change touch positions before they go into the system.
 
 A Coordinates Remapper must define one method: ```Vector2 Remap(Vector2 input)```, which remaps incoming coordinates to whatever you feel necessary.
 

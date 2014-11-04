@@ -1,6 +1,6 @@
-1. [Something doesn't work or you are getting errors](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-1-something-doesnt-work)
-2. [Touch input](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-2-touch-input)
-3. [Working with gestures](https://github.com/InteractiveLab/TouchScript/wiki/FAQ#wiki-3-working-with-gestures)
+1. [Something doesn't work or you are getting errors](https://github.com/TouchScript/TouchScript/wiki/FAQ#wiki-1-something-doesnt-work)
+2. [Touch input](https://github.com/TouchScript/TouchScript/wiki/FAQ#wiki-2-touch-input)
+3. [Working with gestures](https://github.com/TouchScript/TouchScript/wiki/FAQ#wiki-3-working-with-gestures)
 
 ## 1. Something doesn't work
 #### 1. I'm getting this error all the time: No camera layers. Adding one for the main camera.
