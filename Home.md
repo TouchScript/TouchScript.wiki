@@ -47,7 +47,7 @@ _If you prefer to build everything from sources or you want to modify the librar
 
  - [FAQ](FAQ)  
 _Some of the questions have been already asked multiple times. Check if yours is in the list._
- - [Up-to-date Unity documentation](http://TouchScript.github.io/TouchScript/docs/Index.html)  
+ - [Documentation](http://TouchScript.github.io/docs/Index.html)  
 _Complete up-to-date generated docs with all public API annotated._
  - [Official Forum](http://touchprefab.com/index.php)  
 _Want to ask a question about TouchScript? Use the official Forum._
