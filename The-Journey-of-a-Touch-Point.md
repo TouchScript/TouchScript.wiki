@@ -20,7 +20,7 @@ Since many touch events can theoretically arrive between frames, [TouchManager](
 
 ![](https://raw.github.com/wiki/TouchScript/TouchScript/images/The-Journey-of-a-Touch-Point/3.png)
 
-Before dispatching **TouchesBegan** [TouchManager](Touch Manager) goes through all instances of [TouchLayer[(Layers) in the scene to determine if one of them wants to take the touch.
+Before dispatching **TouchesBegan** [TouchManager](Touch Manager) goes through all instances of [TouchLayer](Layers) in the scene to determine if one of them wants to take the touch.
 
 The most used layer type is [CameraLayer](Layers). It checks if a ray originated from camera's position hits any collider in the scene. If it does the system checks if there are any instances of [HitTest](Modifying-Hits) attached to target object. They can intercept successful raycasts and modify them. For example [Untouchable](Modifying-Hits) makes it impossible to touch an object.
 
