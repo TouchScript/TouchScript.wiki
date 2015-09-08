@@ -1,7 +1,7 @@
 ## Setting up environment
 1. Clone [the repository](https://github.com/TouchScript/TouchScript.git) on your hard drive.
-2. Copy _UnityEngine.dll_ and _UnityEditor.dll_ to [Lib](https://github.com/TouchScript/TouchScript/tree/master/Lib) folder.  
-If you are on Windows you can find these DLLs here: _c:\Program Files (x86)\Unity\Editor\Data\Managed\_.  
+2. Copy _UnityEngine.dll_ , _UnityEditor.dll_ and _UnityEngine.UI.dll_ to [Lib](https://github.com/TouchScript/TouchScript/tree/master/Lib) folder.  
+If you are on Windows you can find these DLLs here: _c:\Program Files (x86)\Unity\Editor\Data\Managed\_ and _c:\Program Files (x86)\Unity\Editor\Data\UnityExtensions\Unity\GUISystem\_.   
 On OS X they should be here: _/Applications/Unity/Unity.app/Contents/Frameworks/Managed/_.  
 Visual Studio solution is configured to look for them in this folder.
 
