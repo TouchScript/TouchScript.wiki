@@ -6,5 +6,3 @@
 Major version number means API compatibility, minor version number is just an update number in current API compatible version. In other words, your project will break if you go from version 4.x to version 5.0. Your project will not (most likely) break if you upgrade from 4.0 to 4.1.  
 
 But anyway make sure to back up your data and every new project check for an update.
-
-[Version history.](Version-History)
