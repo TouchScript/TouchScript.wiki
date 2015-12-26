@@ -24,6 +24,7 @@ When you first clone the repository (and we recommend to use current [develop br
 
 ## Build scripts
 There are few scripts in Build folder which might be useful for you:
+
 1. **build_external.sh** builds external libraries and was already mentioned.
 1. **sync_modules.sh** backs up files added to git from ```TouchScript``` folders in all modules in ```Modules``` folder, copies ```TouchScript``` folder from the Source project to every module and restores backed files. Since TouchScript folder in Modules is not added to git this approach allows synchronizing source and modules development easy enough.
 1. **package.sh** refreshes everything and builds a unitypackage.  
