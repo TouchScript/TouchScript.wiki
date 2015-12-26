@@ -1,30 +1,32 @@
 Hi.  
 We are glad that you decided to contribute to **TouchScript**.  
-Even if you are here just to build the library from sources, it's always the first step to a pull request!
+Even if you are here just to clone the library and use it from the source project, it's always the first step to a pull request!
 
-This page contains everything you should know to build **TouchScript** and start contributing.
+This page contains everything you should know about **TouchScript** to start contributing.
 
 ## Project Structure
-The project is split into several sub-projects and sections.
+The project is split into several sub-folders.
 
 When you first clone the repository (and we recommend to use current [develop branch](https://github.com/TouchScript/TouchScript/tree/develop) to be up-to-date with ongoing development) you will see the following folder structure:
-- **Docs**  
-_Sources to generate docs._
-- **Lib**  
-_The folder where other projects are looking for UnityEngine.dll and UnityEditor.dll._
-- **TouchScript**  
-_Core sources._
-- **TouchScript.Editor**  
-_Core editor scripts sources._
-- **TouchScript.Inputs**  
-_Various additional input sources TouchScript supports._
-- **TouchScript.Other**  
-_Stuff which is not part of core sources but is needed for some specific functionality._
-- **UnityPackages**  
-_Unity projects for different platforms, examples._
+- **AssetStore** — the project used to update TouchScript Asset Store page. You will not need this.
+- **Build** — build scripts to automatically generate TouchScript.unitypackage, build external libraries and synchronize modules.
+- **Docs** — [Sandcastle Help File Builder](https://github.com/EWSoftware/SHFB) project to generate [online docs](http://touchscript.github.io/docs/Index.html).
+- **External** — external projects which go to TouchScript as built assemblies. In the time of writing this folder only contained projects for TUIO support.
+- **Modules** — Unity projects for 3rd party tools support. These projects require paid assets which have to be bought separately and can't be distributed with TouchScript. In the time of writing this folder only contained the project for Playmaker integration.
+- **Resources** — sources for assets used in TouchScript.
+- **Source** — main TouchScript Unity project.
 
-## Building TouchScript
-[Building TouchScript](Building-TouchScript)
+## Starting with the Source project
+
+1. First, [clone the project from Github](https://github.com/TouchScript/TouchScript.wiki.git).
+1. Make sure that you pulled all submodules.
+1. Next, before opening the Source project you will need to build DLLs for TUIO support. This is done either by executing ```Build/build_external.sh``` script which compiles the DLLs and copies them into the Source project; or manually compiling the DLLs by opening the projects in Visual Studio and copying the assemblies to ```Source/Assets/TouchScript/Modules/TUIO/Libraries```.
+
+## Build scripts
+There are few scripts in Build folder which might be useful for you:
+1. **build_external.sh** builds external libraries and was already mentioned.
+1. **sync_modules.sh** backs up files added to git from ```TouchScript``` folders in all modules in ```Modules``` folder, copies ```TouchScript``` folder from the Source project to every module and restores backed files. Since TouchScript folder in Modules is not added to git this approach allows synchronizing source and modules development easy enough.
+1. **package.sh** refreshes everything and builds a unitypackage.  
 
 ## How does TouchScript Work?
 If you want to know how TouchScript internals work we got several documents just for you:
