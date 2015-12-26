@@ -33,7 +33,7 @@ If you want to test multi-touch examples but don't have a touch enabled device, 
 
  - [Upgrading Guide](Upgrading)  
 _Please read this document if you are upgrading from an earlier version of TouchScript._
- - [Tutorials and Examples](Tutorials)  
+ - [Tutorials](Tutorials)  
 _Learn how to use TouchScript and its various features._
  - [TouchScript Internals](How-to-Contribute)  
 _If you want to know more about how TouchScript is structured and how to extend it you can read all about it here._
