@@ -10,6 +10,7 @@ Before version 7.0 TouchScript was packaged as a few DLLs and wasn't distributed
 If you are upgrading a project don't forget to back it up. 
 
 Here's the list of breaking changes:
+
 1. All class UIDs are now different, you will have to manually reattach scripts to game objects where they are missing.
 1. Lib folder and numerous Unity projects were removed, new folder structure is described here: TBD.
 1. TouchManager and GestureManager now send began, moved, ended and cancelled events with individual touches instead of List<ITouch>. Custom gestures and touch handling code will have to be refactored.
