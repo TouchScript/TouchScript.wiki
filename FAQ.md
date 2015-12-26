@@ -17,6 +17,6 @@ Yes, you can use StandardInput for that. Just press **ALT** and click anywhere t
 The short answer is **"sort of"**. Default touch layers (i.e. CameraLayer and CameraLayer2D) work with objects which have colliders on them. GUI is not a part of 3d scene and GUI objects don't have colliders. But it is possible to implement a custom touch layer with all the functionality needed for GUI buttons.
 
 ## 3. Working with gestures
-#### 2. How do I make gestures work together?
+#### 1. How do I make gestures work together?
 For gestures to be recognized simultaneously you need to put one into another one's **Friendly Gestures** list in inspector or call _gesture1.AddFriendlyGesture(gesture2);_ from a script.  
 Otherwise the gesture to begin first takes all the touch points.
