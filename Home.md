@@ -14,25 +14,21 @@
 - **Is infinitely extensible. You can add custom input methods, gestures and hit test logic in a matter of minutes.** 
 - Comes with many commonly used gestures.
 - Supports all available platforms.
-- Doesn't require Unity Pro.
 - Highly efficient and optimized.
 - Has very easy and intuitive API.
 - Uses events in C# and SendMessage in UnityScript.
-- Has PlayMaker actions.
 - Takes into account DPI differences between a large touch surface and an iPad.
-- Comes with many examples, is heavily documented with step-by-step tutorials.
+- Comes with many examples and is heavily documented.
 - Groups touch points into clusters on big touch surfaces.
 - Easy to test multitouch gestures without actual multitouch device using built-in second touch simulator (activated with ALT+CLICK), [TUIOPad on iOS](https://itunes.apple.com/us/app/tuiopad/id412446962) or [TUIODroid on Android](https://play.google.com/store/apps/details?id=tuioDroid.impl&hl=en"). [Read more](Testing-multitouch-on-a-PC).
+- Has PlayMaker actions.
 - **It's free and open-source. Licensed under MIT license.**
 
-Developed by Valentin Simonov at [Interactive Lab](http://interactivelab.ru).
+Developed by Valentin Simonov.
 
 ## Getting started
-The library comes in several packages to use on different devices.  
-Every package has an accompanying example package which contains example scenes you might want to check to get a better understanding of how TouchScript works.
+The library comes as a Unity project. The best way to install it is to download the latest version from [Releases](https://github.com/TouchScript/TouchScript/releases) on Github or from [Asset Store](https://www.assetstore.unity3d.com/en/#!/content/7394). If you want to work with the source make sure [to read this first](How-to-Contribute).
 
- - [Packages](Packages)  
-_Find out what all these packages mean._
  - [Getting Started](Getting-Started)  
 _See what you need to do to start using TouchScript in your Unity project._
  - [Upgrading Guide](Upgrading)  
@@ -63,7 +59,6 @@ _Found a bug? Got a feature request? Feel free to post it in Issues._
  - [DPI and various devices](Display-Devices)
  - [Tutorials](Tutorials)
  - [How to Contribute](How-to-Contribute)  
- - [Version history](Version-History)
 
 ## How to contribute?
 **TouchScript** is an open source project, like all the other open source projects out there it needs your support!  
