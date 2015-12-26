@@ -29,8 +29,8 @@ Developed by Valentin Simonov.
 ## Getting started
 The library comes as a Unity project. The best way to install it is to download the latest version from [Releases](https://github.com/TouchScript/TouchScript/releases) on Github or from [Asset Store](https://www.assetstore.unity3d.com/en/#!/content/7394). If you want to work with the source make sure [to read this first](How-to-Contribute).
 
- - [Getting Started](Getting-Started)  
-_See what you need to do to start using TouchScript in your Unity project._
+If you want to test multi-touch examples but don't have a touch enabled device, [here](https://github.com/TouchScript/TouchScript/wiki/Testing-multitouch-on-a-PC) is how you can do it.
+
  - [Upgrading Guide](Upgrading)  
 _Please read this document if you are upgrading from an earlier version of TouchScript._
  - [Tutorials](Tutorials)  
