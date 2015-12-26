@@ -1,4 +1,4 @@
-In TouchScript all gesture recognition is done by objects which inherit from [Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/Gesture.cs) class.  
+In TouchScript all gesture recognition is done by objects which inherit from [Gesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/Gesture.cs) class.  
 Gestures are **Monobehaviours**, they are attached to **GameObjects** in scene and they receive touch input from [TouchManager](TouchManager).
 
 In other words if you want an object to react to taps attach **TapGesture** to it.
@@ -8,7 +8,7 @@ A gesture can be either discrete or continuous.
 
 **Discrete** gestures are recognized and immediately reset afterwards. An example of a discrete gesture is TapGesture. Which fires when user taps an object.
 
-**Continuous** gestures continue to send events when they are recognized. An example of a continuous gesture is PanGesture. It begins when movement starts and continues to dispatch delta changes afterwards.
+**Continuous** gestures continue to send events when they are recognized. An example of a continuous gesture is TransformGesture. It begins when movement starts and continues to dispatch delta changes afterwards.
 
 A gesture is a state machine. It gets touch input and changes state when it recognizes the pattern it was made to recognize. A gesture can be in one of the following states:
 - **Possible** — gesture is possible and hasn't recognized its pattern yet,
@@ -58,20 +58,21 @@ TouchScript includes the following gestures.
 
 **DISCRETE**:
 
-1. [Tap Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/TapGesture.cs) / Events: _Tapped_ / Messages: _OnTap_ / recognizes a single/double/triple tap.
-1. [Press Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/PressGesture.cs) / Events: _Pressed_ / Messages: _OnPress_ / recognizes when a user presses an object, i.e. when the first touch lands on it. *Is automatically friendly with any other gesture*.
-1. [Release Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/ReleaseGesture.cs) / Events: _Released_ / Messages: _OnRelease_ / recognizes when a user releases an object, i.e. when the last touch is lifted off. *Is automatically friendly with any other gesture*.
-1. [LongPress Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/LongPressGesture.cs) / Events: _LongPressed_ / Messages: _OnLongPress_ / recognizes when a user holds touches on an object for a specific time interval.
-1. [Flick Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/FlickGesture.cs) / Events: _Flicked_ / Messages: _OnFlick_ / recognizes a flick gesture in any direction.
+1. [Tap Gesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/TapGesture.cs) / Events: _Tapped_ / Messages: _OnTap_ / recognizes a single/double/triple tap.
+1. [Press Gesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/PressGesture.cs) / Events: _Pressed_ / Messages: _OnPress_ / recognizes when a user presses an object, i.e. when the first touch lands on it. *Is automatically friendly with any other gesture*.
+1. [Release Gesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/ReleaseGesture.cs) / Events: _Released_ / Messages: _OnRelease_ / recognizes when a user releases an object, i.e. when the last touch is lifted off. *Is automatically friendly with any other gesture*.
+1. [LongPress Gesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/LongPressGesture.cs) / Events: _LongPressed_ / Messages: _OnLongPress_ / recognizes when a user holds touches on an object for a specific time interval.
+1. [Flick Gesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/FlickGesture.cs) / Events: _Flicked_ / Messages: _OnFlick_ / recognizes a flick gesture in any direction.
 
 **CONTINUOUS:**
 
-1. [Simple Pan Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimplePanGesture.cs)  / [Pan Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/PanGesture.cs) / Events: _PanStarted_, _Panned_, _PanCompleted_ / Messages: _OnPanStart_, _OnPan_, _OnPanComplete_ / recognizes a pan gesture.
-1. [Simple Scale Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimpleScaleGesture.cs) / [Scale Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/ScaleGesture.cs)/ Events: _ScaleStarted_, _Scaled_, _ScaleCompleted_ / Messages: _OnScaleStart_, _OnScale_, _OnScaleComplete_ / recognizes a scale gesture.
-1. [Simple Rotate Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/Simple/SimpleScaleGesture.cs) / [Rotate Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/ScaleGesture.cs) / Events: _RotateStarted_, _Rotated_, _RotateCompleted_ / Messages: _OnRotateStart_, _OnRotate_, _OnRotateComplete_ / recognizes a rotate gesture.
-1. [Meta Gesture](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Gestures/MetaGesture.cs) / Events: _TouchBegan_, _TouchMoved_, _TouchEnded_, _TouchCancelled_ / Messages: _OnTouchBegan_, _OnTouchMoved_, _OnTouchEnded_, _OnTouchCancelled_ / redispatches all touch events for an object it is attached to as separate events. If you are considering to use *MetaGesture* it's usually better to create a custom gesture instead.
+1. [Transform Gesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/TransformGesture.cs) / Events: _TransformStarted_, _Transformed_, _TransformCompleted_ / Messages: _OnTransformStart_, _OnTransform_, _OnTransformComplete_ / recognizes a transform gesture i.e. translation, rotation, scaling and their combinations.
+1. [Screen Transform Gesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/ScreenTransformGesture.cs) / Events: _TransformStarted_, _Transformed_, _TransformCompleted_ / Messages: _OnTransformStart_, _OnTransform_, _OnTransformComplete_ / same as Transform Gesture but in screen coordinates.
+1. [Pinned Transform Gesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/PinnedTransformGesture.cs) / Events: _TransformStarted_, _Transformed_, _TransformCompleted_ / Messages: _OnTransformStart_, _OnTransform_, _OnTransformComplete_ / similar to Transform Gesture but if an object was pinned to its center and couldn't move only rotate around pin point and scale.
+1. [Meta Gesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/MetaGesture.cs) / Events: _TouchBegan_, _TouchMoved_, _TouchEnded_, _TouchCancelled_ / Messages: _OnTouchBegan_, _OnTouchMoved_, _OnTouchEnded_, _OnTouchCancelled_ / redispatches all touch events for an object it is attached to as separate events. If you are considering to use *MetaGesture* it's usually better to create a custom gesture instead.
+1. [UI Gesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/UI/UIGesture.cs) / Events: none / Messages: none / if placed on a Unity UI element this gesture broadcasts touches into events UI can recognize to make buttons and other interactive objects work.
 
-While _PanGesture_, _ScaleGesture_ and _RotateGesture_ divide points into clusters and work with clusters' centers, which is good strategy on large touch devices, for small or mobile devices you should use their *Simple* variants. _SimplePanGesture_, _SimpleScaleGesture_ and _SimpleRotateGesture_ use only first two touches to perform their operations saving on some unnecessary calculations.
+_TransformGesture_, _PinnedTransformGesture and _ScreenTransformGesture_ use only the first one or two touch points which is fine for a small mobile device but might look odd on a big touch screen, this is why they all have _Clustered*_ counterparts which combine touch points to clusters and work with the centers of these clusters instead of individual touches. 
 
 ## Making gestures work together
 Usually when a gesture recognizes it stops all other gestures on the same GameObject from recognizing. The gesture which starts first gets exclusive rights. It's a good way to make sure that, for example, Pan Gesture stops Tap Gesture from recognizing.
