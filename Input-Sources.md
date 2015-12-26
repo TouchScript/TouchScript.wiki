@@ -17,3 +17,9 @@ If you are extending provided [InputSource](https://github.com/TouchScript/Touch
 - ```void endTouch(int id)``` when you want to remove a touch,
 - ```void moveTouch(int id, Vector2 position)``` when you want to update a touch,
 - ```void cancelTouch(int id)``` when you want to cancel a touch.
+
+Every Input Source must register itself to ```TouchManager.Instance``` using [AddInput](http://touchscript.github.io/docs/Index.html?topic=html/M_TouchScript_InputSources_InputSource_beginTouch.htm) method. [InputSource](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/InputSources/InputSource.cs) class does it automatically.
+
+If ain input source wants to get updates from TouchManager it must implement [UpdateInput](http://touchscript.github.io/docs/Index.html?topic=html/M_TouchScript_InputSources_IInputSource_UpdateInput.htm) method which is called by TouchManager every frame at the beginning of update cycle in specific order.
+
+Another method which must be implemented by an input source is [CancelTouch](http://touchscript.github.io/docs/Index.html?topic=html/M_TouchScript_InputSources_IInputSource_CancelTouch.htm) which is called by TouchScript when a touch is cancelled internally and if this touch should be returned to the system.
