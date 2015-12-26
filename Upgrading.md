@@ -12,7 +12,7 @@ If you are upgrading a project don't forget to back it up.
 Here's the list of breaking changes:
 
 1. All class UIDs are now different, you will have to manually reattach scripts to game objects where they are missing.
-1. Lib folder and numerous Unity projects were removed, new folder structure is described here: TBD.
+1. Lib folder and numerous Unity projects were removed, new folder structure is described [here](How-to-Contribute).
 1. TouchManager and GestureManager now send began, moved, ended and cancelled events with individual touches instead of List<ITouch>. Custom gestures and touch handling code will have to be refactored.
 1. ITouch interface is removed. All occurrences of "ITouch" should be changed to "TouchPoint".
 1. TouchHit is now a struct. ITouchHit, ITouchHit2D and ITouchHit3D were removed. If you have code using this struct please consult API docs: http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_Hit_TouchHit.htm
