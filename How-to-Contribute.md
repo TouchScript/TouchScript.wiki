@@ -33,7 +33,10 @@ There are few scripts in Build folder which might be useful for you:
 If you want to know how TouchScript internals work we got several documents just for you:
 - [Main Ideas Behind TouchScript](Main-Ideas-Behind-TouchScript),
 - [Architectural Decisions](Architectural-Decisions),
-- [The Journey of a Touch Point](The-Journey-of-a-Touch-Point).
+- [The Journey of a Touch Point](The-Journey-of-a-Touch-Point),
+- [Input Sources](Input-Sources),
+- [Layers](Layers),
+- [Gestures](Gestures).
 
 ## How to Contribute?
 **TouchScript** is an open source project, like all the other open source projects out there it needs your support!  
