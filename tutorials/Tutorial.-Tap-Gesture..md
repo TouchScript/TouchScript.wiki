@@ -21,6 +21,8 @@ If you are more comfortable with **UnityScript (JS)** please read the same tutor
 > Note: if you don't add any input, when you run a scene MouseInput or MobileInput will be added automatically.  
 But it's a good practice to specify and configure inputs beforehand.
 
+Update: [MouseInput] and [Mobile Input] are now deprecated. In the newer versions of TouchScript, you just need to add [Standard Input] to the TouchScript object.
+
 ![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/2.png)
 
 ***
@@ -48,6 +50,8 @@ Please refer to [the manual](Gestures) to find out what all these parameters mea
 
 **(6)** Create a new script, we called it ```Tap_Breaker```. Attach it to the cube and open in an IDE.  
 Please open the script's code from this repository and follow along: [Tap_Breaker.cs](https://github.com/TouchScript/TouchScript/blob/develop/UnityPackages/TouchScript/Assets/TouchScript/Examples/General/Tap/Scripts/Tap_Breaker.cs).
+
+Update: the file no longer exists. you can see a related script with all the necessary code in "Taps" example.
 
 ***
 
@@ -131,6 +135,8 @@ Now you can run your scene and try clicking the cubes. You will probably end up 
 ![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/6.png)
 
 > Note: the scene will work fine with multitouch input. You can either publish it to a mobile device or [use your phone/tablet to test it remotely](Testing-multitouch-on-a-PC).
+
+> Note: If you are using this on a 2d project, don't forget to add [Camera Layer 2d] script to the main camera.
 
 ## Using hit information
 
