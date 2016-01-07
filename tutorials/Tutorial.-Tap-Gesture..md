@@ -21,9 +21,9 @@ If you are more comfortable with **UnityScript (JS)** please read the same tutor
 > Note: if you don't add any input, when you run a scene MouseInput or MobileInput will be added automatically.  
 But it's a good practice to specify and configure inputs beforehand.
 
-Update: [MouseInput] and [Mobile Input] are now deprecated. In the newer versions of TouchScript, you just need to add [Standard Input] to the TouchScript object.
-
 ![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Tap-Gesture/2.png)
+
+Update: [MouseInput] and [Mobile Input] are now deprecated. In the newer versions of TouchScript, you just need to add [Standard Input] to the TouchScript object.
 
 ***
 
