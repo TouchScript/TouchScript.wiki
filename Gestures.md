@@ -1,4 +1,4 @@
-In TouchScript all gesture recognition is done by objects which inherit from [Gesture](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_Gestures_Gesture.htm) class.  
+In TouchScript all gesture recognition is done by objects which inherit from [Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_Gesture.htm) class.  
 Gestures are **Monobehaviours**, they are attached to **GameObjects** in scene and they receive touch input from [TouchManager](TouchManager).
 
 In other words if you want an object to react to taps attach **TapGesture** to it.
@@ -58,19 +58,19 @@ TouchScript includes the following gestures.
 
 **DISCRETE**:
 
-1. [Tap Gesture](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_Gestures_TapGesture.htm) / Events: _Tapped_ / Messages: _OnTap_ / recognizes a single/double/triple tap.
-1. [Press Gesture](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_Gestures_PressGesture.htm) / Events: _Pressed_ / Messages: _OnPress_ / recognizes when a user presses an object, i.e. when the first touch lands on it. *Is automatically friendly with any other gesture*.
-1. [Release Gesture](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_Gestures_ReleaseGesture.htm) / Events: _Released_ / Messages: _OnRelease_ / recognizes when a user releases an object, i.e. when the last touch is lifted off. *Is automatically friendly with any other gesture*.
-1. [LongPress Gesture](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_Gestures_LongPressGesture.htm) / Events: _LongPressed_ / Messages: _OnLongPress_ / recognizes when a user holds touches on an object for a specific time interval.
-1. [Flick Gesture](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_Gestures_FlickGesture.htm) / Events: _Flicked_ / Messages: _OnFlick_ / recognizes a flick gesture in any direction.
+1. [Tap Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_TapGesture.htm) / Events: _Tapped_ / Messages: _OnTap_ / recognizes a single/double/triple tap.
+1. [Press Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_PressGesture.htm) / Events: _Pressed_ / Messages: _OnPress_ / recognizes when a user presses an object, i.e. when the first touch lands on it. *Is automatically friendly with any other gesture*.
+1. [Release Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_ReleaseGesture.htm) / Events: _Released_ / Messages: _OnRelease_ / recognizes when a user releases an object, i.e. when the last touch is lifted off. *Is automatically friendly with any other gesture*.
+1. [LongPress Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_LongPressGesture.htm) / Events: _LongPressed_ / Messages: _OnLongPress_ / recognizes when a user holds touches on an object for a specific time interval.
+1. [Flick Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_FlickGesture.htm) / Events: _Flicked_ / Messages: _OnFlick_ / recognizes a flick gesture in any direction.
 
 **CONTINUOUS:**
 
-1. [Transform Gesture](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_Gestures_TransformGesture.htm) / Events: _TransformStarted_, _Transformed_, _TransformCompleted_ / Messages: _OnTransformStart_, _OnTransform_, _OnTransformComplete_ / recognizes a transform gesture i.e. translation, rotation, scaling and their combinations.
-1. [Screen Transform Gesture](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_Gestures_ScreenTransformGesture.htm) / Events: _TransformStarted_, _Transformed_, _TransformCompleted_ / Messages: _OnTransformStart_, _OnTransform_, _OnTransformComplete_ / same as Transform Gesture but in screen coordinates.
-1. [Pinned Transform Gesture](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_Gestures_PinnedTransformGesture.htm) / Events: _TransformStarted_, _Transformed_, _TransformCompleted_ / Messages: _OnTransformStart_, _OnTransform_, _OnTransformComplete_ / similar to Transform Gesture but if an object was pinned to its center and couldn't move only rotate around pin point and scale.
-1. [Meta Gesture](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_Gestures_MetaGesture.htm) / Events: _TouchBegan_, _TouchMoved_, _TouchEnded_, _TouchCancelled_ / Messages: _OnTouchBegan_, _OnTouchMoved_, _OnTouchEnded_, _OnTouchCancelled_ / redispatches all touch events for an object it is attached to as separate events. If you are considering to use *MetaGesture* it's usually better to create a custom gesture instead.
-1. [UI Gesture](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_Gestures_UIGesture.htm) / Events: none / Messages: none / if placed on a Unity UI element this gesture broadcasts touches into events UI can recognize to make buttons and other interactive objects work.
+1. [Transform Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_TransformGesture.htm) / Events: _TransformStarted_, _Transformed_, _TransformCompleted_ / Messages: _OnTransformStart_, _OnTransform_, _OnTransformComplete_ / recognizes a transform gesture i.e. translation, rotation, scaling and their combinations.
+1. [Screen Transform Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_ScreenTransformGesture.htm) / Events: _TransformStarted_, _Transformed_, _TransformCompleted_ / Messages: _OnTransformStart_, _OnTransform_, _OnTransformComplete_ / same as Transform Gesture but in screen coordinates.
+1. [Pinned Transform Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_PinnedTransformGesture.htm) / Events: _TransformStarted_, _Transformed_, _TransformCompleted_ / Messages: _OnTransformStart_, _OnTransform_, _OnTransformComplete_ / similar to Transform Gesture but if an object was pinned to its center and couldn't move only rotate around pin point and scale.
+1. [Meta Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_MetaGesture.htm) / Events: _TouchBegan_, _TouchMoved_, _TouchEnded_, _TouchCancelled_ / Messages: _OnTouchBegan_, _OnTouchMoved_, _OnTouchEnded_, _OnTouchCancelled_ / redispatches all touch events for an object it is attached to as separate events. If you are considering to use *MetaGesture* it's usually better to create a custom gesture instead.
+1. [UI Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_UIGesture.htm) / Events: none / Messages: none / if placed on a Unity UI element this gesture broadcasts touches into events UI can recognize to make buttons and other interactive objects work.
 
 _TransformGesture_, _PinnedTransformGesture and _ScreenTransformGesture_ use only the first one or two touch points which is fine for a small mobile device but might look odd on a big touch screen, this is why they all have _Clustered*_ counterparts which combine touch points to clusters and work with the centers of these clusters instead of individual touches. 
 
@@ -93,7 +93,7 @@ It's a way to implement single and double taps on the same object.
 But this behavior adds some delay to taps because double tap must fail first.
 
 ## Precise control for gesture recognition
-Every gesture has ```IGestureDelegate Delegate``` property. [IGestureDelegate](http://touchscript.github.io/docs/Index.html?topic=html/T_TouchScript_IGestureDelegate.htm) is an interface which allows an external object to control a gesture.
+Every gesture has ```IGestureDelegate Delegate``` property. [IGestureDelegate](http://touchscript.github.io/docs/html/T_TouchScript_IGestureDelegate.htm) is an interface which allows an external object to control a gesture.
 
 If **Delegate** is set it get's asked every time a gesture wants to do something:
 - ```bool ShouldReceiveTouch(Gesture gesture, ITouch touch);``` is called when a new touch is going to be added to the gesture. You can discard this touch if you want.
