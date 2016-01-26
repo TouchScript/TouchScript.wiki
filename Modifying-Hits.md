@@ -1,6 +1,6 @@
-When [a layer](Layers) looks for scene objects which were hit by new touches you have some control over which objects it can find. For this purpose you can add a script inheriting from [HitTest](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Hit/HitTest.cs) on an object in the scene which in its ```ObjectHitResult IsHit(ITouchHit hit)``` method can decide if this object was really hit or not.
+When [a layer](Layers) looks for scene objects which were hit by new touches you have some control over which objects it can find. For this purpose you can add a script inheriting from [HitTest](http://touchscript.github.io/docs/html/T_TouchScript_Hit_HitTest.htm) on an object in the scene which in its ```ObjectHitResult IsHit(ITouchHit hit)``` method can decide if this object was really hit or not.
 
-For example, using [Untouchable](https://github.com/TouchScript/TouchScript/blob/develop/TouchScript/Hit/Untouchable.cs) behavior you can make an object ignore touches or discard touches hitting this object.
+For example, using [Untouchable](http://touchscript.github.io/docs/html/T_TouchScript_Hit_Untouchable.htm) behavior you can make an object ignore touches or discard touches hitting this object.
 
 For this purpose ```IsHit``` method can return one of the following values (defined in ```ObjectHitResult``` enum):
 - **Error** if an error happened,
