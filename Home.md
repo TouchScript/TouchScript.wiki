@@ -21,7 +21,6 @@
 - Comes with many examples and is heavily documented.
 - Groups touch points into clusters on big touch surfaces.
 - Easy to test multitouch gestures without actual multitouch device using built-in second touch simulator (activated with ALT+CLICK), [TUIOPad on iOS](https://itunes.apple.com/us/app/tuiopad/id412446962) or [TUIODroid on Android](https://play.google.com/store/apps/details?id=tuioDroid.impl&hl=en"). [Read more](Testing-multitouch-on-a-PC).
-- Has PlayMaker actions.
 - **It's free and open-source. Licensed under MIT license.**
 
 Developed by Valentin Simonov.
@@ -33,7 +32,7 @@ If you want to test multi-touch examples but don't have a touch enabled device, 
 
  - [Upgrading Guide](Upgrading)  
 _Please read this document if you are upgrading from an earlier version of TouchScript._
- - [Tutorials](Tutorials)  
+ - [Examples](Examples)  
 _Learn how to use TouchScript and its various features._
  - [TouchScript Internals](How-to-Contribute)  
 _If you want to know more about how TouchScript is structured and how to extend it you can read all about it here._
@@ -43,7 +42,7 @@ _If you want to know more about how TouchScript is structured and how to extend 
 
  - [FAQ](FAQ)  
 _Some of the questions have been already asked multiple times. Check if yours is in the list._
- - [Documentation](http://TouchScript.github.io/docs/Index.html)  
+ - [Documentation](http://touchscript.github.io/docs/)  
 _Complete up-to-date generated docs with all public API annotated._
  - [Official Forum](http://touchprefab.com/index.php)  
 _Want to ask a question about TouchScript? Use the official Forum._
@@ -57,7 +56,7 @@ _Found a bug? Got a feature request? Feel free to post it in Issues._
  - [Touch layers](Layers)
  - [Gestures](Gestures)
  - [DPI and various devices](Display-Devices)
- - [Tutorials](Tutorials)
+ - [Examples](Examples)
  - [How to Contribute](How-to-Contribute)  
 
 ## How to contribute?
