@@ -10,7 +10,7 @@ The project is split into several sub-folders.
 When you first clone the repository (and we recommend to use current [develop branch](https://github.com/TouchScript/TouchScript/tree/develop) to be up-to-date with ongoing development) you will see the following folder structure:
 - **AssetStore** — the project used to update TouchScript Asset Store page. You will not need this.
 - **Build** — build scripts to automatically generate TouchScript.unitypackage, build external libraries and synchronize modules.
-- **Docs** — [Sandcastle Help File Builder](https://github.com/EWSoftware/SHFB) project to generate [online docs](http://touchscript.github.io/docs/Index.html).
+- **Docs** — [Sandcastle Help File Builder](https://github.com/EWSoftware/SHFB) project to generate [online docs](http://touchscript.github.io/docs/).
 - **External** — external projects which go to TouchScript as built assemblies. In the time of writing this folder only contained projects for TUIO support.
 - **Modules** — Unity projects for 3rd party tools support. These projects require paid assets which have to be bought separately and can't be distributed with TouchScript. In the time of writing this folder only contained the project for Playmaker integration.
 - **Resources** — sources for assets used in TouchScript.
@@ -18,7 +18,7 @@ When you first clone the repository (and we recommend to use current [develop br
 
 ## Starting with the Source project
 
-1. First, [clone the project from Github](https://github.com/TouchScript/TouchScript.wiki.git).
+1. First, [clone the project from Github](https://github.com/TouchScript/TouchScript.git).
 1. Make sure that you pulled all submodules.
 1. Next, before opening the Source project you will need to build DLLs for TUIO support. This is done either by executing ```Build/build_external.sh``` script which compiles the DLLs and copies them into the Source project; or manually compiling the DLLs by opening the projects in Visual Studio and copying the assemblies to ```Source/Assets/TouchScript/Modules/TUIO/Libraries```.
 
