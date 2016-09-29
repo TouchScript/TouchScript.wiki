@@ -71,4 +71,4 @@ Notice how the TestGesture_Transformed Handler should use the Gesture component 
 Used to get touch interaction to effect an object even if you're not directly touching it, such as rotating a model by dragging below it.
 
 ### UILayer
-Enables uGUI buttons to be interactable. Refer to [Getting uGUI elements to be interactable](#getting-uGUI-elements-to-be-interactable) for more information.
+Enables uGUI buttons to be interactable. Refer to [Getting uGUI elements to be interactable](#getting-ugui-elements-to-be-interactable) for more information.
