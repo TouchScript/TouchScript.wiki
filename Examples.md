@@ -55,15 +55,30 @@ Notice how the TestGesture_Transformed Handler should use the Gesture component 
 
 # Getting uGUI elements to be interactable
 
-1. Add a UIGesture.cs to every interactable uGUI element. For a button, this should be on the gameobject that contains the button component.
-2. Add a single UILayer.cs component to any gameobject. UILayer component manages all of the UIGestures you've added.
-3. Add another TouchScript Layer. Any type will work, FullScreen Layer or Camera Layer.
+### Make uGUI elements excluded from TouchScript
+
+1. Remove the StandardInputModule from the EventSystem gameobject that's automatically created when you add a uGUI gameobject.
+2. Add the [TouchScriptInputModule](http://touchprefab.com/viewtopic.php?f=5&t=3&p=26502&hilit=inputmodule#p26502) to that EventSystem gameobject.
+
+At this point your uGUI should be interactable. You'll notice when you try to interact with your uGUI TouchScript may falsely trigger. Add a UILayer.cs as follows to prevent this:
+3. Add a single UILayer.cs component to any gameobject. The UILayer component makes TouchScript aware that gestures need to be handled differently on RectTransforms.
+3. If you don't yet have another TouchScript layer, add another TouchScript Layer. Any type will work, FullScreen Layer or Camera Layer.
 4. A single TouchManager component must be in the scene somewhere. Having it allows you to modify the order of the TouchLayers.
-5. In the TouchManager component, ensure that the UI Layer is at the top of the TouchLayers in the reorderable list.
+5. In the TouchManager component, ensure that the UI Layer is at the top of the TouchLayers in its reorderable list.
+
+### Make specific uGUI elements interactable
+
+Using UIGesture you can have a mix of TouchScript on your uGUI elements.
+
+1. Add a UIGesture.cs to every interactable uGUI element. For a button, this should be on the gameobject that contains the button component.
+2. Add a single UILayer.cs component to any gameobject. UILayer component makes TouchScript aware that gestures need to be handled differently on RectTransforms.
+3. If you don't yet have another TouchScript layer, add another TouchScript Layer. Any type will work, FullScreen Layer or Camera Layer.
+4. A single TouchManager component must be in the scene somewhere. Having it allows you to modify the order of the TouchLayers.
+5. In the TouchManager component, ensure that the UI Layer is at the top of the TouchLayers in its reorderable list.
 
 ### UIGesture Limitations
 
-- TouchScript's UIGesture doesn't yet enable working with uGUI that utilizing a drag motion, such as sliders or scroll rects.
+- TouchScript's UIGesture doesn't yet enable working with uGUI that uses any drag motion, such as sliders or scroll rects. [workarounds](http://touchprefab.com/viewtopic.php?f=4&t=24404&p=27129&hilit=scroll#p27129)
 
 # Types of TouchScript layers
 
@@ -71,4 +86,4 @@ Notice how the TestGesture_Transformed Handler should use the Gesture component 
 Used to get touch interaction to effect an object even if you're not directly touching it, such as rotating a model by dragging below it.
 
 ### UILayer
-Enables uGUI buttons to be interactable. Refer to [Getting uGUI elements to be interactable](#getting-ugui-elements-to-be-interactable) for more information.
+Enables uGUI buttons to be interactable. Refer to [Getting uGUI elements to be interactable](#getting-uGUI-elements-to-be-interactable) for more information.
