@@ -8,7 +8,7 @@
 > Please ask all questions on [the Forum](http://touchprefab.com/index.php).
 
 ## Features
-- **Supports many touch input methods starting from smartphones to giant touch surfaces: Windows 7/8 touch, mobile (iOS, Android, Windows Store/Windows Phone), TUIO, mouse.**
+- **Supports many touch input methods starting from smartphones to giant touch surfaces: Windows 7/8/10 touch, mobile (iOS, Android, Windows Store/Windows Phone), TUIO, mouse.**
 - **Abstracts touch and gesture logic from input methods and platforms. Your touch-related code will be the same everywhere.**
 - **Manages simultaneous gesture recognition within scene hierarchy.**
 - **Is infinitely extensible. You can add custom input methods, gestures and hit test logic in a matter of minutes.** 
@@ -16,7 +16,7 @@
 - Supports all available platforms.
 - Highly efficient and optimized.
 - Has very easy and intuitive API.
-- Uses events in C# and SendMessage in UnityScript.
+- Uses events in C# or SendMessage.
 - Takes into account DPI differences between a large touch surface and an iPad.
 - Comes with many examples and is heavily documented.
 - Groups touch points into clusters on big touch surfaces.
