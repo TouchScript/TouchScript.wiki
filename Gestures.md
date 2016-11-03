@@ -11,7 +11,8 @@ A gesture can be either discrete or continuous.
 **Continuous** gestures continue to send events when they are recognized. An example of a continuous gesture is TransformGesture. It begins when movement starts and continues to dispatch delta changes afterwards.
 
 A gesture is a state machine. It gets touch input and changes state when it recognizes the pattern it was made to recognize. A gesture can be in one of the following states:
-- **Possible** — gesture is possible and hasn't recognized its pattern yet,
+- **Idle** — hasn't started recognizing the pattern yet (either because there are not enough pointers on the target or the gesture is not interested in them),
+- **Possible** — gesture has started recognizing the pattern but hasn't succeeded yet,
 - **Began** — **continuous** gesture has begun,
 - **Changed** — **continuous** gesture updated,
 - **Ended** — **continuous** gesture ended,
@@ -70,7 +71,6 @@ TouchScript includes the following gestures.
 1. [Screen Transform Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_ScreenTransformGesture.htm) / Events: _TransformStarted_, _Transformed_, _TransformCompleted_ / Messages: _OnTransformStart_, _OnTransform_, _OnTransformComplete_ / same as Transform Gesture but in screen coordinates.
 1. [Pinned Transform Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_PinnedTransformGesture.htm) / Events: _TransformStarted_, _Transformed_, _TransformCompleted_ / Messages: _OnTransformStart_, _OnTransform_, _OnTransformComplete_ / similar to Transform Gesture but if an object was pinned to its center and couldn't move only rotate around pin point and scale.
 1. [Meta Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_MetaGesture.htm) / Events: _TouchBegan_, _TouchMoved_, _TouchEnded_, _TouchCancelled_ / Messages: _OnTouchBegan_, _OnTouchMoved_, _OnTouchEnded_, _OnTouchCancelled_ / redispatches all touch events for an object it is attached to as separate events. If you are considering to use *MetaGesture* it's usually better to create a custom gesture instead.
-1. [UI Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_UI_UIGesture.htm) / Events: none / Messages: none / if placed on a Unity UI element this gesture broadcasts touches into events UI can recognize to make buttons and other interactive objects work.
 
 _TransformGesture_, _PinnedTransformGesture and _ScreenTransformGesture_ use only the first one or two touch points which is fine for a small mobile device but might look odd on a big touch screen, this is why they all have _Clustered*_ counterparts which combine touch points to clusters and work with the centers of these clusters instead of individual touches. 
 
