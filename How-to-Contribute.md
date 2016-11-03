@@ -1,4 +1,5 @@
-Hi.  
+## Hello!
+  
 We are glad that you decided to contribute to **TouchScript**.  
 Even if you are here just to clone the library and use it from the source project, it's always the first step to a pull request!
 
@@ -11,8 +12,8 @@ When you first clone the repository (and we recommend to use current [develop br
 - **AssetStore** — the project used to update TouchScript Asset Store page. You will not need this.
 - **Build** — build scripts to automatically generate TouchScript.unitypackage, build external libraries and synchronize modules.
 - **Docs** — [Sandcastle Help File Builder](https://github.com/EWSoftware/SHFB) project to generate [online docs](http://touchscript.github.io/docs/).
-- **External** — external projects which go to TouchScript as built assemblies. In the time of writing this folder only contained projects for TUIO support.
-- **Modules** — Unity projects for 3rd party tools support. These projects require paid assets which have to be bought separately and can't be distributed with TouchScript. In the time of writing this folder only contained the project for Playmaker integration.
+- **External** — external projects which go to TouchScript as built assemblies. In the time of writing this folder contains: TUIO support source, Windows touch C++ plugin source.
+- **Modules** — Unity projects for 3rd party tools support. These projects require paid assets which have to be bought separately and can't be distributed with TouchScript. _(It used to contain Playmaker integration until it was removed)_
 - **Resources** — sources for assets used in TouchScript.
 - **Source** — main TouchScript Unity project.
 
@@ -20,7 +21,11 @@ When you first clone the repository (and we recommend to use current [develop br
 
 1. First, [clone the project from Github](https://github.com/TouchScript/TouchScript.git).
 1. Make sure that you pulled all submodules.
-1. Next, before opening the Source project you will need to build DLLs for TUIO support. This is done either by executing ```Build/build_external.sh``` script which compiles the DLLs and copies them into the Source project; or manually compiling the DLLs by opening the projects in Visual Studio and copying the assemblies to ```Source/Assets/TouchScript/Modules/TUIO/Libraries```.
+1. Use TouchScript.
+
+To be able to use TUIO you will need to build TUIO DLLs or grab them from [the latest release](https://github.com/TouchScript/TouchScript/releases). To build the DLLs you either need to run ```Build/build_external.sh``` script which compiles the DLLs and copies them into the Source project; or manually compile the DLLs by opening the project in Visual Studio, it will put them into ```Source/Assets/TouchScript/Modules/TUIO/Libraries``` folder.
+
+To be able to use Windows touch you will need to build WindowsTouch.dll or grab it from [the latest release](https://github.com/TouchScript/TouchScript/releases). To build the DLL you (once again) either need to run ```Build/build_external.sh``` script (but this time only on Windows); or manually compile the DLL by opening the project in Visual Studio, it will put the DLL to ```Source/Assets/TouchScript/Plugins/WindowsTouch``` folder (but don't forget that there is also a 64bit version in that folder).
 
 ## Build scripts
 There are few scripts in Build folder which might be useful for you:
@@ -49,8 +54,6 @@ You can contribute in several ways:
 If you fixed a bug, added a feature or corrected a typo in comments and want to contribute this fix, before doing a pull request please do the following:
 - Read [Main Ideas Behind TouchScript](Main-Ideas-Behind-TouchScript).  
 Unfortunately, if your code conflicts with general vision of what TouchScript is and what it isn't, your code will not be accepted.
-- Read [Architectural Decisions](Architectural-Decisions).  
-There might be a reason why this or that feature is implemented this way.
 - Read [Code Conventions](Code-Conventions) and make sure that your code follows them. We try to keep the repository clean and uniform.
 
 With all these steps done your awesome new feature or fix of a hard-to-find bug is more than welcome!
