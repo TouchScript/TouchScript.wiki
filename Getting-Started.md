@@ -35,8 +35,6 @@ _Found a bug? Got a feature request? Feel free to post it in Issues._
 
 # How it works
 
-### TL; DR
-
 1. **TouchScript** uses [Inputs Sources](Input-Sources) to get Pointers from a touch device, mouse or data received over network.
 1. Passes Pointers through [Layers](Layers) which determine an object in your scene which this pointer "hits".
 1. The library determines what [Gesture](Gestures) in Transform hierarchy might be interested in this Pointer and lets the gesture do its work.
@@ -44,7 +42,3 @@ _Found a bug? Got a feature request? Feel free to post it in Issues._
 1. The first gesture in Transforms hierarchy to recognize a pattern takes exclusive ownership over Pointers used in this gesture (unless specified otherwise).
 
 Such system makes gesture recognition simple and extensible.
-
-### More info
-
-todo
