@@ -30,12 +30,10 @@ The library comes as a Unity project. The best way to install it is to download 
 
 If you want to test multi-touch examples but don't have a touch enabled device, [here](https://github.com/TouchScript/TouchScript/wiki/Testing-multitouch-on-a-PC) is how you can do it.
 
- - [Upgrading Guide](Upgrading)  
-_Please read this document if you are upgrading from an earlier version of TouchScript._
+ - [Getting Started](Getting-Started)  
+_Read this page first to know find out TouchScript is and how it works._
  - [Examples](Examples)  
 _Learn how to use TouchScript and its various features._
- - [TouchScript Internals](How-to-Contribute)  
-_If you want to know more about how TouchScript is structured and how to extend it you can read all about it here._
 
 ## Need help?
 > If you got a problem using TouchScript or running examples please check the [FAQ](FAQ) before submitting issues.
