@@ -16,14 +16,26 @@ Most common use cases include:
 
 Please take a look at [the examples](https://github.com/TouchScript/TouchScript/tree/master/Source/Assets/TouchScript/Examples) bundled with [the library](https://github.com/TouchScript/TouchScript/releases).
 
-# How to install TouchScript
+# How to install it
 
 To use **TouchScript** in your project you either need to 
 * download the [latest release from Github](https://github.com/TouchScript/TouchScript/releases),
 * or get it from [Asset Store](https://www.assetstore.unity3d.com/en/#!/content/7394),
 * or clone the [repository](https://github.com/TouchScript/TouchScript) and use the source ([more info on how to do it](https://github.com/TouchScript/TouchScript/wiki/How-to-Contribute)).
 
-# TL; DR
+# Need help?
+ - [FAQ](FAQ)  
+_Some of the questions have been already asked multiple times. Check if yours is in the list._
+ - [Documentation](http://touchscript.github.io/docs/)  
+_Complete up-to-date generated docs with all public API annotated._
+ - [Official Forum](http://touchprefab.com/index.php)  
+_Want to ask a question about TouchScript? Use the official Forum._
+ - [Issues](https://github.com/TouchScript/TouchScript/issues)  
+_Found a bug? Got a feature request? Feel free to post it in Issues._ 
+
+# How it works
+
+### TL; DR
 
 1. **TouchScript** uses [Inputs Sources](Input-Sources) to get Pointers from a touch device, mouse or data received over network.
 1. Passes Pointers through [Layers](Layers) which determine an object in your scene which this pointer "hits".
@@ -32,5 +44,3 @@ To use **TouchScript** in your project you either need to
 1. The first gesture in Transforms hierarchy to recognize a pattern takes exclusive ownership over Pointers used in this gesture (unless specified otherwise).
 
 Such system makes gesture recognition simple and extensible.
-
-# How it works
