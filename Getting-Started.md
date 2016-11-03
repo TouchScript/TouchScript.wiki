@@ -44,3 +44,7 @@ _Found a bug? Got a feature request? Feel free to post it in Issues._
 1. The first gesture in Transforms hierarchy to recognize a pattern takes exclusive ownership over Pointers used in this gesture (unless specified otherwise).
 
 Such system makes gesture recognition simple and extensible.
+
+### More info
+
+todo
