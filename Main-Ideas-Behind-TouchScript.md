@@ -9,8 +9,7 @@ If you check [Interactive Lab's projects](http://interactivelab.ru/) you will se
 
 That's why we needed a way to abstract from devices and input sources. Plus, provide support for input methods which are not built in Unity. **TouchScript** supports many [input sources](Input-Sources) which even can be used simultaneously. This approach makes it very easy to "feed" your app with data from any source which it will interpret as touches.
 
-**You don't even need to use any of gesture recognizing code if you only want to get touch events.  
-TouchScript can be used just as a way to combine input sources.**
+**You don't even need to use any of gesture recognizing code if you only want to get touch events. TouchScript can be used just as a way to combine input sources.**
 
 ## Gesture interactions
 There's nothing hard in writing code which detects tap or zoom gesture. You can find hundreds of short gists on the internet which do just that.
