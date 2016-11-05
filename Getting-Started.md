@@ -31,7 +31,7 @@ _Complete up-to-date generated docs with all public API annotated._
  - [Official Forum](http://touchprefab.com/index.php)  
 _Want to ask a question about TouchScript? Use the official Forum._
  - [Issues](https://github.com/TouchScript/TouchScript/issues)  
-_Found a bug? Got a feature request? Feel free to post it in Issues._ 
+_Found a bug? Feel free to post it in Github Issues._ 
 
 # How it works
 
