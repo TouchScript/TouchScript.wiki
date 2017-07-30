@@ -1,5 +1,13 @@
 TouchScript comes with many example scenes, each of those demonstrates how to use various framework features.
 
+* [Camera](https://github.com/TouchScript/TouchScript/wiki/Examples#camera)
+* [Checkers](https://github.com/TouchScript/TouchScript/wiki/Examples#checkers)
+* [Colors](https://github.com/TouchScript/TouchScript/wiki/Examples#colors)
+* [Cube](https://github.com/TouchScript/TouchScript/wiki/Examples#cube)
+* [Multiuser](https://github.com/TouchScript/TouchScript/wiki/Examples#multiuser)
+* [Photos](https://github.com/TouchScript/TouchScript/wiki/Examples#photos)
+* [Portal](https://github.com/TouchScript/TouchScript/wiki/Examples#portal)
+
 ## Camera
 ### This example demonstrates how to use
 - ScreenTransformGesture,
@@ -266,3 +274,72 @@ if (gesture != null) gesture.Cancel();
 ```
 
 It cancels the gesture but doesn't cancel its pointers, so the planes just fall into the vortex if the user doesn't catch them quickly.
+
+## RawInput
+### This example demonstrates how to use
+- Pointer input.
+
+### Interaction
+- Touch the screen.
+
+### Explanation
+This example shows how to use raw pointer input with no gesture logic.
+**/Scene/Camera** has **Spawner** script attached which spawns prefab instances using this code:
+
+```csharp
+private void OnEnable()
+{
+    if (TouchManager.Instance != null)
+        TouchManager.Instance.PointersPressed += pointersPressedHandler;
+}
+
+private void OnDisable()
+{
+    if (TouchManager.Instance != null)
+        TouchManager.Instance.PointersPressed -= pointersPressedHandler;
+}
+
+private void pointersPressedHandler(object sender, PointerEventArgs e)
+{
+    foreach (var pointer in e.Pointers)
+        spawnPrefabAt(pointer.Position);
+}
+```
+
+## Taps
+### This example demonstrates how to use
+- TapGesture,
+- LongPressGesture.
+
+### Interaction
+- Double tap the table to spawn a new crate,
+- Tap a crate to kick it,
+- Hold a crate to blow it up.
+
+### Explanation
+**/Scene/Container/Cube** GameObjects have the following components attached:
+1. **LongPressGesture** which is used by Break script to blow up the cube,
+1. **PressGesture** which is used by Break script to start the color tween,
+1. **TapGesture** which is used by Kick script to push the cube,
+1. **Kick** which kicks the cube on tap,
+1. **Break** which breaks the cube into 8 small cubes. It shows how to use `StateChanged` event:
+
+```csharp
+longPressGesture.StateChanged += longPressedHandler;
+
+private void longPressedHandler(object sender, GestureStateChangeEventArgs e)
+{
+    if (e.State == Gesture.GestureState.Recognized)
+    {
+        ...
+    }
+    else if (e.State == Gesture.GestureState.Failed)
+    {
+        stopGrowing();
+    }
+}
+```
+
+We use `StateChanged` event here instead of simpler `LongPressed` because we need to handle `GestureState.Failed`.
+
+**/Scene/table_and_chair** GameObject has a **TapGesture** component attached with **Number of Taps Required** set to `Two` and **Limit Time** to `1 sec`. This means that we want a double-tab with 1 sec max interval between taps. **Spawn** component uses the TapGesture to spawn new cubes.
