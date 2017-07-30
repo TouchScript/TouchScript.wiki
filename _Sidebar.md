@@ -11,6 +11,7 @@
 * [Gestures](Gestures)
 * [Input Sources](Input-Sources)
 * [Layers](Layers)
+* [Examples](Examples)
   
 **Advanced**  
 * [How TouchScript Works](Main-Ideas-Behind-TouchScript)
