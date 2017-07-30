@@ -24,7 +24,7 @@ If you want to know more about how gesture recognition works in TouchScript (_es
 - [Gestures](Gestures),
 - [The Journey of a Touch Point](The-Journey-of-a-Touch-Point).
 
-##Small and large touch devices
+## Small and large touch devices
 Touch interfaces must take into account how big target touch surface is. Interfaces on an iPad and a 23" touch monitor must be different. Not mentioning a 6 meters wide multi-touch wall vs. an iPhone.
 
 This essentially comes to several key attributes. Most important of which are:
