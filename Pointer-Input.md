@@ -13,12 +13,14 @@ Another component you will need is **StandardInput** which will be added automat
 ```csharp
 private void OnEnable()
 {
-    if (TouchManager.Instance != null) TouchManager.Instance.PointersPressed += pointersPressedHandler;
+    if (TouchManager.Instance != null) 
+        TouchManager.Instance.PointersPressed += pointersPressedHandler;
 }
 
 private void OnDisable()
 {
-    if (TouchManager.Instance != null) TouchManager.Instance.PointersPressed -= pointersPressedHandler;
+    if (TouchManager.Instance != null) 
+        TouchManager.Instance.PointersPressed -= pointersPressedHandler;
 }
 
 ```
@@ -30,5 +32,6 @@ When using C#, a script should subscribe to TouchScript events in `OnEnable()` m
 ```csharp
 private void pointersPressedHandler(object sender, PointerEventArgs e)
 {
-    foreach (var pointer in e.Pointers) Debug.Log(pointer.Id + " touched down at " + pointer.Position);
+    foreach (var pointer in e.Pointers) 
+        Debug.Log(pointer.Id + " touched down at " + pointer.Position);
 }
