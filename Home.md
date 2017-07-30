@@ -40,6 +40,7 @@ TouchScript comes with many examples in `TouchScript/Examples` folder. Open `Exa
 Some of the features demonstrated in the example scenes are also described [here](https://github.com/TouchScript/TouchScript/wiki/Examples).
 
 ### What to read next
+- [How to receive a pointer](https://github.com/TouchScript/TouchScript/wiki/Pointer-Input)
 - [What is a Gesture and how to work with it.](https://github.com/TouchScript/TouchScript/wiki/Gestures)
 - [What is an Input Source and why it is needed.](https://github.com/TouchScript/TouchScript/wiki/Input-Sources)
 - [What is a Layer and why it is needed.](https://github.com/TouchScript/TouchScript/wiki/Layers)
