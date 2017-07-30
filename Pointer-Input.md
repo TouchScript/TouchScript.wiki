@@ -8,7 +8,7 @@ To enable TouchScript in your scene you generally want to put at least one compo
 
 But the best way to do this is to add [TouchManager](TouchManager) component to your scene. You can use it to store TouchScript configuration per scene.
 
-Another component you will need is [StandardInput](Input-Source) which will be added automatically if your scene doesn't contain one. After you have an [Input Source](Input-Source) in the scene, you can receive pointer input. To do this you need to subscribe to `TouchManager's` events, like so:
+Another component you will need is [StandardInput](Input-Sources) which will be added automatically if your scene doesn't contain one. After you have an [Input Source](Input-Source) in the scene, you can receive pointer input. To do this you need to subscribe to `TouchManager's` events, like so:
 
 ```csharp
 private void OnEnable()
