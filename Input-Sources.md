@@ -20,7 +20,6 @@ If you are extending provided [InputSource](http://touchscript.github.io/docs/ht
 - [removePointer(Pointer pointer)](http://touchscript.github.io/docs/html/M_TouchScript_InputSources_InputSource_removePointer.htm) when the pointer is removed.
 - [cancelPointer(Pointer pointer)](http://touchscript.github.io/docs/html/M_TouchScript_InputSources_InputSource_pressPointer.htm) when the pointer is cancelled.
 
-
 Every Input Source must register itself to ```TouchManager.Instance``` using [AddInput](http://touchscript.github.io/docs/html/M_TouchScript_ITouchManager_AddInput.htm) method. InputSource class does it automatically.
 
 If an input source wants to get updates from TouchManager it must implement [UpdateInput](http://touchscript.github.io/docs/html/M_TouchScript_InputSources_IInputSource_UpdateInput.htm) method which is called by TouchManager every frame at the beginning of update cycle in specific order.
