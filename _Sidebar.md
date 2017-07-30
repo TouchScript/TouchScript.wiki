@@ -7,6 +7,7 @@
 * [Issues](https://github.com/TouchScript/TouchScript/issues)
   
 **Basic**  
+* [Pointers](Pointer-Input)
 * [Gestures](Gestures)
 * [Input Sources](Input-Sources)
 * [Layers](Layers)
