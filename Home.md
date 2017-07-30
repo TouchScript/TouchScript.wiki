@@ -42,6 +42,7 @@ TouchScript comes with many examples in `TouchScript/Examples` folder. Open `Exa
 - [What is an Input Source and why it is needed.](https://github.com/TouchScript/TouchScript/wiki/Input-Sources)
 - [What is a Layer and why it is needed.](https://github.com/TouchScript/TouchScript/wiki/Layers)
 - [Some info on how TouchScript works internally.](https://github.com/TouchScript/TouchScript/wiki/Main-Ideas-Behind-TouchScript)
+- [How to affect which objects can be touched.](https://github.com/TouchScript/TouchScript/wiki/Modifying-Hits)
 - [How you can help.](https://github.com/TouchScript/TouchScript/wiki/How-to-Contribute)
 
 ## Need help?
