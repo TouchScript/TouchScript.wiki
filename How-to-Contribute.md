@@ -50,6 +50,11 @@ There are few scripts in Build folder which might be useful for you:
 1. **sync_modules.sh** backs up files added to git from ```TouchScript``` folders in all modules in ```Modules``` folder, copies ```TouchScript``` folder from the Source project to every module and restores backed files. Since TouchScript folder in Modules is not added to git this approach allows synchronizing source and modules development easy enough.
 1. **package.sh** refreshes everything and builds a unitypackage.  
 
+## Source
+TouchScript source is heavily documented. You can find the most up-to-date documentation [here](http://touchscript.github.io/docs/).
+
+TouchScript uses preprocessor defines to enable some of it's functionality. [Read more about it](Defines).
+
 ## How does TouchScript Work?
 If you want to know how TouchScript internals work please read the following documents:
 - [Main Ideas Behind TouchScript](Main-Ideas-Behind-TouchScript),
