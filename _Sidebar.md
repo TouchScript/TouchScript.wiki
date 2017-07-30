@@ -13,8 +13,9 @@
   
 **Advanced**  
 * [How TouchScript Works](Main-Ideas-Behind-TouchScript)
-* [How to Modify Hits](Modifying-Hits)
-* [How to Change Touch Coords](Remapping-Coordinates-From-an-Input-Source)
+* [How Gestures Recognize](The-Journey-of-a-Touch-Point)
+* [Modifying Hits](Modifying-Hits)
+* [Changing Touch Coords](Remapping-Coordinates-From-an-Input-Source)
   
 **Contributing**  
 * [How to Contribute](How-to-Contribute)
