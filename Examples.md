@@ -4,7 +4,7 @@ TouchScript comes with many example scenes, each of those demonstrates how to us
 ### This example demonstrates how to use
 - ScreenTransformGesture,
 - Pointer limits,
-- FulscreenLayer.
+- FullscreenLayer.
 
 ### Interaction
 - Drag with one finger to move the camera,
@@ -108,3 +108,26 @@ public bool ShouldReceivePointer(Gesture gesture, Pointer pointer)
     return true;
 }
 ```
+
+## Colors
+### This example demonstrates how to use
+- 2D objects,
+- Gesture.Cancel() to cancel a gesture and return its pointers to the system.
+
+### Interaction
+- Drag circles around. When overlapped they will spawn another circle of combined volume,
+- Use two fingers to scale circles.
+
+### Explanation
+**/Scene/Camera** GameObject has a **StandardLayer** with all options disabled but `Hit 2D Objects` in **Hit test options** property to raycast only for 2D objects in the scene, since this scene doesn't have any 3D or UI objects.
+
+**Circle prefab** has the following components attached:
+1. **TransformGesture** with **Transform Type** set to `Everything` so a user can move, scale and rotate circles (though rotating circles doesn't really make much sense).
+1. **Transformer** which listens to TransformGesture's events.
+1. **Circle** which handles circles intersection in `OnTriggerEnter2D` and uses this code to cancel currently active TransformGesture:
+
+```csharp
+GetComponent<TransformGesture>().Cancel(true, true);
+```
+
+**(true, true)** means that the pointers should be returned to the system, like they were just pressed. At this point cancelled pointers are caught by the new (bigger) circle and its **TransformGesture** so the user can continue moving and resizing the new circle.
