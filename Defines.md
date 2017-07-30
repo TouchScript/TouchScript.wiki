@@ -5,3 +5,7 @@ TouchScript hides bits of functionality under C# preprocessor defines:
 To set these defines in Unity add them to **Scripting Define Symbols** in **Player Settings**:
 
 ![](https://raw.github.com/wiki/TouchScript/TouchScript/images/defines.png)
+
+Since TouchScript 9.0 this is also possible to do from the **Settings Window** (Window > TouchScript > Settings.
+
+![](https://raw.github.com/wiki/TouchScript/TouchScript/images/defines2.png)
