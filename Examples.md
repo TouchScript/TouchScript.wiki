@@ -7,6 +7,8 @@ TouchScript comes with many example scenes, each of those demonstrates how to us
 * [Multiuser](https://github.com/TouchScript/TouchScript/wiki/Examples#multiuser)
 * [Photos](https://github.com/TouchScript/TouchScript/wiki/Examples#photos)
 * [Portal](https://github.com/TouchScript/TouchScript/wiki/Examples#portal)
+* [RawInput](https://github.com/TouchScript/TouchScript/wiki/Examples#rawinput)
+* [Taps](https://github.com/TouchScript/TouchScript/wiki/Examples#taps)
 
 ## Camera
 ### This example demonstrates how to use
