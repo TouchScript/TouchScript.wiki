@@ -1,4 +1,4 @@
-TouchScript comes with many example scenes, each of those demonstrates how to use various framework features.
+TouchScript comes with many example scenes, each of them demonstrates how to use various framework features.
 
 * [Camera](https://github.com/TouchScript/TouchScript/wiki/Examples#camera)
 * [Checkers](https://github.com/TouchScript/TouchScript/wiki/Examples#checkers)
