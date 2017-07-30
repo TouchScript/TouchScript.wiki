@@ -208,3 +208,61 @@ The scene contains 5 layers. Check **TouchManager** GameObject with `TouchManage
 **/Scene/2D/Unity_Logo** GameObjects have **TapGesture** on them which are used by **Logo** component to change color on tap.
 
 **/Scene/Left/Board** and **/Scene/Right/Board** are the same as in `Checkers` example.
+
+## Photos
+### This example demonstrates how to use
+- Working with UI controls,
+- PressGesture,
+- TransformGesture and Transformer.
+
+### Interaction
+- Move, scale and rotate photos,
+- Tap ADD button to add photos,
+- Tap colored buttons to change color.
+
+### Explanation
+**/Scene/World Space Plane/World Space Canvas/Field/Image #** GameObjects have the following components attached:
+1. **TransformGesture** and **Transformer** to move/scale/rotate cat images.
+1. **PressGesture** which is used to bring the pressed image up.
+
+**/Scene/World Space Plane/World Space Canvas/Field/Image #/Close** is just a UI Button which TouchScript sends pointer input.
+
+**/Scene/ScreenSpace Canvas/Panel/Button** is just a set of UI Buttons which interact with TouchScript. No special components or code is required.
+
+## Portal
+### This example demonstrates how to use
+- Gesture.Cancel(),
+- TransformGesture and Transformer,
+- LayerManager.SetExclusive().
+
+### Interaction
+- Press a Unity logo to spawn a planet,
+- Drag a planet into portal.
+
+### Explanation
+This example demonstrates how to do the following:
+1. Cancel a gesture on some condition,
+1. "Give" pointers from one object to another.
+
+**/Game Canvas/Spawner#** GameObjects have the following components attached:
+1. **PressGesture** which is used by Spawner.
+1. **Spawner** which creates a planet when logo is pressed and "gives" it pointer from PressGesture by doing the following:
+
+```csharp
+var target = Instantiate(Prefab, Position.parent);
+target.position = Position.position;
+LayerManager.Instance.SetExclusive(target);
+press.Cancel(true, true);
+LayerManager.Instance.ClearExclusive();
+```
+
+This code creates an instance of `Prefab` and sets it _exclusive_ so no other object can receive pointers. After that the code cancels the gesture and returns its pointers to the system which immediately go our object.
+
+**/Scene/Camera/Stuff/Vortex** has a script attached which calls `planet.Fall();` on every planet which comes close. This method basically does the following:
+
+```csharp
+var gesture = GetComponent<TransformGesture>();
+if (gesture != null) gesture.Cancel();
+```
+
+It cancels the gesture but doesn't cancel its pointers, so the planes just fall into the vortex if the user doesn't catch them quickly.
