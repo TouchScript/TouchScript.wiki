@@ -1,5 +1,4 @@
-In TouchScript all gesture recognition is done by components which inherit from [Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_Gesture.htm) class.  
-Gestures are **Monobehaviours**, they are attached to **GameObjects** in scene and they receive touch input from [TouchManager](TouchManager).
+In TouchScript all gesture recognition is done by components which inherit from [Gesture](http://touchscript.github.io/docs/html/T_TouchScript_Gestures_Gesture.htm) class. Gestures are **Monobehaviours**, they are attached to **GameObjects** in scene and they receive touch input from [TouchManager](TouchManager).
 
 In other words if you want an object to react to taps attach **TapGesture** to it.
 
