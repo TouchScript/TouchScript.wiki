@@ -1,11 +1,18 @@
 TouchScript comes with many example scenes, each of those demonstrates how to use various framework features.
 
 ## Camera
-This example demonstrates how to use:
+### This example demonstrates how to use
 - ScreenTransformGesture,
 - Pointer limits,
 - FulscreenLayer.
 
+### Interaction
+- Drag with one finger to move the camera,
+- Drag with 2+ fingers to rotate the camera,
+- Pinch to zoom,
+- Rotate with 2 fingers to rotate around Z axis.
+
+### Explanation
 **/Scene** GameObject has the main logic and 3 TouchScript components:
 1. **FullscreenLayer** — layer which just gets all pointers without doing any raycasts into the scene and sets their target to the GameObject it is attached to, in this case **/Scene**. A FullscreenLayer is usually put in the bottom of layers hierarchy to catch all _remaining_ pointers, but in this example it is the only layer because we are not interested in "touching" any objects.
 1. **ScreenTransformGesture** which has **Transform Type** set to `Translation` only and **Limit Pointers** to `1`. This gesture recognizes one-pointer pan movements only.
@@ -37,5 +44,67 @@ private void manipulationTransformedHandler(object sender, System.EventArgs e)
 private void twoFingerTransformHandler(object sender, System.EventArgs e)
 {
     pivot.localPosition += pivot.rotation*TwoFingerMoveGesture.DeltaPosition*PanSpeed;
+}
+```
+
+## Checkers
+### This example demonstrates how to use
+- TransformGesture,
+- PinnedTransformGesture,
+- Transformer,
+- OverHelper,
+- StandardLayer,
+- GestureManager.Instance.GlobalGestureDelegate.
+
+### Interaction
+- Drag a figure to move it,
+- Drag the board to rotate it,
+- Hold <space> to disable gestures on all but one piece.
+
+### Explanation
+**/Scene/Camera** GameObject has a **StandardLayer** with all options disabled but `Hit 3D Objects` in **Hit test options** property to raycast only for 3D objects in the scene, since this scene doesn't have any 2D or UI objects.
+
+**/Scenes/Board** GameObject has two components attached:
+1. **PinnedTransformGesture** which has **Transform Type** set to `Rotation` and **Projection** to `XZ Plane` which is the ground plane. It means that this gesture will project screen pointers onto this plane and calculate all transformations within this plane.
+1. **Board** which listens to PinnedTransformGesture's events and rotates the board like so:
+
+```csharp
+private void OnEnable()
+{
+    gesture = GetComponent<PinnedTransformGesture>();
+    gesture.Transformed += transformedHandler;
+}
+
+private void OnDisable()
+{
+    gesture.Transformed -= transformedHandler;
+}
+
+private void transformedHandler(object sender, System.EventArgs e)
+{
+    transform.localRotation *= Quaternion.AngleAxis(gesture.DeltaRotation, gesture.RotationAxis);
+}
+```
+
+**/Scene/Board/Container/CheckerDark** GameObjects have the following components attached:
+1. **TransformGesture** which has **Transform Type** set to `Translation` and **Projection** to `XZ Plane`.
+1. **Transformer** which listens to TransformGesture's events and moves the object.
+1. **OverHelper** which dispatches an event when a pointer is over the object.
+1. **Highlight** which listens to OverHelper's events and changes the object color.
+1. **Checker** which listens to TransformGesture's events and disables or enables Rigidbody on this object, while actual movement is done by Transformer component.
+
+**/scene** GameObject has **Exclusive** component attached to it which implements `IGestureDelegate` interface and assigns itself to `GestureManager.Instance.GlobalGestureDelegate`. When a user presses `Space` this component prevents all gestures starting except the ones on `Target` GameObject using this code:
+
+```csharp
+public bool ShouldBegin(Gesture gesture)
+{
+    if (exclusive) return gesture == Target;
+    return true;
+}
+
+public bool ShouldReceivePointer(Gesture gesture, Pointer pointer)
+{
+    if (exclusive) return gesture == Target;
+    return true;
 }
 ```
