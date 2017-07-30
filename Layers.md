@@ -18,4 +18,4 @@ Sometimes it's important to understand how layers you create manually or from a 
 - (NextFrame) If after this there are no layers in the scene, a *StandardLayer* is created and assigned to ```Camera.main```.
 
 ## Implementing your own layer
-If you want to implement your own layer you can use [CameraLayer](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Layers/StandardLayer.cs) as example.
+If you want to implement your own layer you can use [StandardLayer](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Layers/StandardLayer.cs) as example.
