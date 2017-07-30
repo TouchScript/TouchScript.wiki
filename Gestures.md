@@ -25,11 +25,19 @@ If you want to know more about how gestures get pointer input, please read [this
 After you add a **Gesture** to a **GameObject**, you should subscribe to its events. Most gestures have special events or send named messages when they are recognized. Also all of them dispatch ```StateChanged``` events. 
 
 - To subscribe for a gesture event you just add an event handler like this:  
-```gesture.StateChanged += gestureStateChangedHandler;```.  
+```csharp
+gesture.StateChanged += gestureStateChangedHandler;
+```  
 Where the handler method must have the following signature:  
-```void gestureStateChangedHandler(object sender, GestureStateChangeEventArgs e)```.  
+```csharp
+void gestureStateChangedHandler(object sender, GestureStateChangeEventArgs e)
+```  
 ```GestureStateChangeEventArgs``` has *State* and *PreviousState* properties.
-- If you want to receive messages using Unity's SendMessage mechanism, first, you need to make sure that **Use SendMessage** check box is checked on the gesture. After that you need to declare a method in your script with signature ```OnGestureStateChanged(sender:Gesture):void``` which will be called every time the gesture changes state. To find out the current state use ```sender.State``` property.
+- If you want to receive messages using Unity's SendMessage mechanism, first, you need to make sure that **Use SendMessage** check box is checked on the gesture. After that you need to declare a method in your script with signature:
+```csharp
+void OnGestureStateChanged(Gesture sender)
+```
+Which will be called every time the gesture changes state. To find out the current state use ```sender.State``` property.
 
 But if you are using a specific gesture, for example **TapGesture**, you can use its **Tapped** event which is essentially the same as _Gesture.GestureState.Recognized_ but easier to remember. 
 
