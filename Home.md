@@ -37,7 +37,7 @@ Press Play. Note how you can drag the object with one touch and scale or rotate 
 ### Examples
 TouchScript comes with many examples in `TouchScript/Examples` folder. Open `Examples.unity` scene and read description for every example to find out what it is about.  
 
-Some of the features demonstrated in the example scenes are also described [here](https://github.com/TouchScript/TouchScript/wiki/Examples).
+[All examples are explaned here.](https://github.com/TouchScript/TouchScript/wiki/Examples)
 
 ### What to read next
 - [How to receive a pointer.](https://github.com/TouchScript/TouchScript/wiki/Pointer-Input)
