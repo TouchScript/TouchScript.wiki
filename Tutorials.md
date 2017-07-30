@@ -1,10 +1,5 @@
 ## Basic Tutorials  
-- [Tap Gesture (C#)](Tutorial.-Tap-Gesture.)
-This tutorial covers how to set up TouchScript and how to use [Tap Gesture](Gestures).
-- [Dragging 3D Objects Around (C#)](Tutorial.-Dragging-3D-Objects-Around.)  
-In this tutorial you will learn how to use *TransformGesture* in an hierarchy of objects.
-- [Friendly Gestures (C#)](Tutorial.-Friendly-Gestures.)  
-This tutorial shows how to make gestures work together on one object.
+Please refer to [the explanation of examples](Examples) bundled with TouchScript.
 
 ## Advanced Tutorials
 - [Writing a Custom Gesture](Tutorial.-Writing-a-Custom-Gesture.)  
