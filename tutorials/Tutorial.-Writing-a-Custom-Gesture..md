@@ -204,6 +204,12 @@ protected override void onRecognized()
 {
     if (releasedInvoker != null) releasedInvoker(this, EventArgs.Empty);
 }
+
+// Called when the gesture transitions to Changed state
+protected override void onChanged()
+{
+    if (pulledInvoker != null) pulledInvoker(this, EventArgs.Empty);
+}
 ```
 
 The code in `pointersUpdated` only updates the gesture if the first pointer is moved. The code in `pointersReleased` says that if we released the first pointer we finish the gesture. The same for `pointersCancelled` but in this case we cancel the gesture. 
@@ -301,20 +307,136 @@ public Vector3 Force
 {
     get 
     {
-        return Position - StartPosition;
+        return StartPosition - Position;
     }
 }
 ```
 
-Notice how we need to check in what state the gesture currently is, because these values don't make sense when the gesture is not active. You can add the following code to your gesture to test that the properties actually work:
+Notice how we need to check in what state the gesture currently is, because these values don't make sense when the gesture is not active. You can add the following code to `onChanged` method to test that the properties actually work:
 
 ```csharp
-protected override void onChanged()
+Debug.LogFormat("Start position: {0}, current position: {1}, force: {2}", StartPosition, Position, Force.magnitude);
+```
+
+## Let's add the script which controls the Box
+The gesture we just wrote handles pointers and returns data we need. Now let's write the script which actually uses and applies this data.
+
+Create a new C# script, name it `Logic` and add the following code into it:
+
+```csharp
+using UnityEngine;
+
+namespace TouchScript.Tutorial
 {
-    Debug.LogFormat("Start position: {0}, current position: {1}, force: {2}", StartPosition, Position, Force.magnitude);
+    public class Logic : MonoBehaviour 
+    {
+        private PullGesture gesture;
+        private Rigidbody body;
+
+        private void OnEnable()
+        {
+            body = GetComponent<Rigidbody>();
+            gesture = GetComponent<PullGesture>();
+
+            gesture.Pressed += pressedHandler;
+            gesture.Pulled += pulledHandler;
+            gesture.Released += releasedHandler;
+
+            releaseObject();
+        }
+
+        private void OnDisable()
+        {
+            gesture.Pressed -= pressedHandler;
+            gesture.Pulled -= pulledHandler;
+            gesture.Released -= releasedHandler;
+        }
+
+        // Switch to manual mode
+        private void takeObject()
+        {
+            body.isKinematic = true;
+        }
+
+        // Switch to automatic mode
+        private void releaseObject()
+        {
+            body.isKinematic = false;
+        }
+
+        private void pressedHandler(object sender, System.EventArgs e)
+        {
+            takeObject();
+            Debug.Log("Pressed!");
+        }
+
+        private void pulledHandler(object sender, System.EventArgs e)
+        {
+            Debug.LogFormat("Updated! Start position: {0}, current position: {1}, force: {2}", 
+                gesture.StartPosition, gesture.Position, gesture.Force.magnitude);
+        }
+
+        private void releasedHandler(object sender, System.EventArgs e)
+        {
+            releaseObject();
+            Debug.LogFormat("Released! Start position: {0}, current position: {1}, force: {2}", 
+                gesture.StartPosition, gesture.Position, gesture.Force.magnitude);
+        }
+
+        private void cancelledHandler (object sender, System.EventArgs e)
+        {
+            releaseObject();
+        }
+    }
 }
 ```
 
-## Let's add a script which controls the Box
+This code subscribes to the `PullGesture's` events and provides two methods to control object's behavior: `takeObject` and `releaseObject`. We will use these to control if Unity built-in physics should work with the object or not. As with `PullGesture` we will use our custom `TouchScript.Tutorial` namespace.
+
+Now we need to write the code which adds the force. Add these variables we will need to the code:
+
+```csharp
+// Force multiplier
+public float ForceMultiplier = 100f;
+
+private Vector3 forceToApply;
+private bool shouldApplyForce = false;
+```
+
+Add these methods:
+```csharp
+private void FixedUpdate()
+{
+    // Apply force in FixedUpdate to make physics happy
+    if (shouldApplyForce) 
+    {
+        body.AddForce(forceToApply);
+        shouldApplyForce = false;
+    }
+}
+
+// Push the object when the gesture is ended
+private void pushObject()
+{
+    forceToApply = ForceMultiplier * gesture.Force;
+    shouldApplyForce = true;
+}
+```
+
+We will use `pushObject` to set up the force and apply it in the next `FixedUpdate`.
+
+Now we just need to change `releasedHandler` to call this method:
+
+```csharp
+private void releasedHandler(object sender, System.EventArgs e)
+{
+    releaseObject();
+    pushObject();
+}
+```
+
+Now go to Unity, press Play and try pulling and releasing the box.
+
+## Let's add some visuals
 
 TBC.
