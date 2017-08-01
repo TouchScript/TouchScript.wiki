@@ -18,6 +18,7 @@
 * [How Gestures Recognize](The-Journey-of-a-Touch-Point)
 * [Modifying Hits](Modifying-Hits)
 * [Changing Touch Coords](Remapping-Coordinates-From-an-Input-Source)
+* [Writing Custom Gestures](Tutorial.-Writing-a-Custom-Gesture.)
   
 **Contributing**  
 * [How to Contribute](How-to-Contribute)
