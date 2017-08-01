@@ -318,6 +318,8 @@ Notice how we need to check in what state the gesture currently is, because thes
 Debug.LogFormat("Start position: {0}, current position: {1}, force: {2}", StartPosition, Position, Force.magnitude);
 ```
 
+[See the final version of PullGesture.cs here.](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Examples/Pull/Scripts/PullGesture.cs)
+
 ## Let's add the script which controls the Box
 The gesture we just wrote handles pointers and returns data we need. Now let's write the script which actually uses and applies this data.
 
@@ -498,6 +500,8 @@ private void pulledHandler(object sender, System.EventArgs e)
 Now switch to Unity and try pulling the Box again. You should see the line from the Box to the pointer.
 
 ![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Writing-a-Custom-Gesture/final.png)
+
+[See the final version of Logic.cs here.](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Examples/Pull/Scripts/Logic.cs)
 
 ## Where to go from here
 Now you know how to create custom gestures. From here you should go and read the code to find out how built-in gestures and custom inspectors for them are implemented. We suggest you start from the following scripts:
