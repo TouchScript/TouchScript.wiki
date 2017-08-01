@@ -9,6 +9,7 @@ TouchScript comes with many example scenes, each of them demonstrates how to use
 * [Portal](https://github.com/TouchScript/TouchScript/wiki/Examples#portal)
 * [RawInput](https://github.com/TouchScript/TouchScript/wiki/Examples#rawinput)
 * [Taps](https://github.com/TouchScript/TouchScript/wiki/Examples#taps)
+* [Pull](https://github.com/TouchScript/TouchScript/wiki/Examples#pull)
 
 ## Camera
 ### This example demonstrates how to use
@@ -345,3 +346,7 @@ private void longPressedHandler(object sender, GestureStateChangeEventArgs e)
 We use `StateChanged` event here instead of simpler `LongPressed` because we need to handle `GestureState.Failed`.
 
 **/Scene/table_and_chair** GameObject has a **TapGesture** component attached with **Number of Taps Required** set to `Two` and **Limit Time** to `1 sec`. This means that we want a double-tab with 1 sec max interval between taps. **Spawn** component uses the TapGesture to spawn new cubes.
+
+## Pull
+This example shows how to write and use custom gestures.
+[It is available as a separate tutorial.](Tutorial.-Writing-a-Custom-Gesture.)
