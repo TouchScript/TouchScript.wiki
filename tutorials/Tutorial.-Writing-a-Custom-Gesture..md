@@ -110,7 +110,120 @@ At this point you will also need to add this using to be able to use `EventHandl
 using System;
 ```
 
-## Gesture logic
+## Let's add the first event
 Now that we have our nice events, let's write the actual logic behind the gesture.
 
-TBC
+First, let's update `pointersPressed` method. We want our gesture to start immediately when a pointer is pressed.
+
+```csharp
+protected override void pointersPressed(IList<Pointer> pointers)
+{
+    if (State == GestureState.Idle)
+    {
+        primaryPointer = pointers[0];
+        projection = primaryPointer.GetPressData().Layer.GetProjectionParams(primaryPointer);
+        // Start the gesture
+        setState(GestureState.Began);
+    }
+}
+```
+
+You will also need to add this using to the top of the script file:
+
+```csharp
+using TouchScript.Layers;
+```
+
+And definition of the private variables we are setting:
+
+```csharp
+// The only pointer we are interested in
+private Pointer primaryPointer;
+
+// Layer projection parameters
+private ProjectionParams projection;
+```
+This gesture is interested only in the first pointer and will work only with it. This is why we want to save it for future reference.
+
+`projection` variable stores layer projection settings which we will use later to project pointer screen position into 3D world. Layers can have different projection parameters depending on Camera settings and whatnot, but generally if the first pointer comes from a certain layer, others will come from the same layer.
+
+The code above basically says: "If we are in Idle state, save projection parameters, save the pointer and start".
+
+At this point we want to dispatch `Pressed` event, but it is better to do this in the following method (add this code to your class):
+
+```csharp
+// Called when gesture transitions to Began state
+protected override void onBegan()
+{
+    if (pressedInvoker != null) pressedInvoker(this, EventArgs.Empty);
+}
+```
+
+`onIdle`, `onPossible`, `onBegan`, `onChanged`, `onRecognized`, `onFailed` and `onCancelled` methods are called when gesture transitions in the corresponding state and are the places in the code where you should add logic for the state instead of having this logic in `pointersPressed`, for example.
+
+## Let's add other events
+Now let's add the code to update and finish the gesture:
+
+```csharp
+// Pointers updated this frame
+protected override void pointersUpdated(IList<Pointer> pointers)
+{
+    foreach (var p in pointers)
+    {
+        if (p.Id == primaryPointer.Id) 
+        {
+            // If the pointer we are interested in moved, change the state
+            setState(GestureState.Changed);
+            return;
+        }
+    }
+}
+
+// Pointers released this frame
+protected override void pointersReleased(IList<Pointer> pointers)
+{
+    foreach (var p in pointers)
+    {
+        if (p.Id == primaryPointer.Id) 
+        {
+            // If the pointer we are interested was released, end the gesture
+            setState(GestureState.Ended);
+            return;
+        }
+    }
+}
+
+// Pointers cancelled this frame
+protected override void pointersCancelled(IList<Pointer> pointers)
+{
+    foreach (var p in pointers)
+    {
+        if (p.Id == primaryPointer.Id) 
+        {
+            // If the pointer we are interested was cancelled, cancel the gesture
+            setState(GestureState.Cancelled);
+            return;
+        }
+    }
+}
+
+// Called when gesture transitions to Ended or Recognized state
+protected override void onRecognized()
+{
+    if (releasedInvoker != null) releasedInvoker(this, EventArgs.Empty);
+}
+```
+
+The code in `pointersUpdated` only updates the gesture if the first pointer is moved. The code in `pointersReleased` says that if we released the first pointer we finish the gesture. The same for `pointersCancelled` but in this case we cancel the gesture. 
+
+> Note: the difference between finishing and cancelling a gesture is that when cancelled the gesture must not perform the action it does when finished. In our case it is kicking the object.  
+> A gesture and a pointer can be cancelled by the system or using special API.
+
+## Now we need to return correct data
+Alright, we have a gesture which dispatches a few events during its lifecycle, but we also need some data from the gesture to be able to use it:
+1. 3D position of the point where the user pressed the cube,
+2. Current 3D position of the dragged pointer.
+
+## Let's add a script which controls the Box
+
+TBC.
