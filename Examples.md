@@ -348,5 +348,5 @@ We use `StateChanged` event here instead of simpler `LongPressed` because we nee
 **/Scene/table_and_chair** GameObject has a **TapGesture** component attached with **Number of Taps Required** set to `Two` and **Limit Time** to `1 sec`. This means that we want a double-tab with 1 sec max interval between taps. **Spawn** component uses the TapGesture to spawn new cubes.
 
 ## Pull
-This example shows how to write and use custom gestures.
+This example shows how to write and use custom gestures.  
 [It is available as a separate tutorial.](Tutorial.-Writing-a-Custom-Gesture.)
