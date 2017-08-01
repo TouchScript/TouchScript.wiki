@@ -121,7 +121,6 @@ protected override void pointersPressed(IList<Pointer> pointers)
     if (State == GestureState.Idle)
     {
         primaryPointer = pointers[0];
-        projection = primaryPointer.GetPressData().Layer.GetProjectionParams(primaryPointer);
         // Start the gesture
         setState(GestureState.Began);
     }
@@ -134,25 +133,18 @@ You will also need to add this using to the top of the script file:
 using TouchScript.Layers;
 ```
 
-And definition of the private variables we are setting:
+And definition of the private variable we are setting:
 
 ```csharp
 // The only pointer we are interested in
 private Pointer primaryPointer;
-
-// Layer projection parameters
-private ProjectionParams projection;
 ```
-This gesture is interested only in the first pointer and will work only with it. This is why we want to save it for future reference.
-
-`projection` variable stores layer projection settings which we will use later to project pointer screen position into 3D world. Layers can have different projection parameters depending on Camera settings and whatnot, but generally if the first pointer comes from a certain layer, others will come from the same layer.
-
-The code above basically says: "If we are in Idle state, save projection parameters, save the pointer and start".
+This gesture is interested only in the first pointer and will work only with it. This is why we want to save it for future reference. The code above basically says: "If we are in Idle state, save the pointer and start".
 
 At this point we want to dispatch `Pressed` event, but it is better to do this in the following method (add this code to your class):
 
 ```csharp
-// Called when gesture transitions to Began state
+// Called when the gesture transitions to Began state
 protected override void onBegan()
 {
     if (pressedInvoker != null) pressedInvoker(this, EventArgs.Empty);
@@ -207,7 +199,7 @@ protected override void pointersCancelled(IList<Pointer> pointers)
     }
 }
 
-// Called when gesture transitions to Ended or Recognized state
+// Called when the gesture transitions to Ended or Recognized states
 protected override void onRecognized()
 {
     if (releasedInvoker != null) releasedInvoker(this, EventArgs.Empty);
@@ -219,10 +211,109 @@ The code in `pointersUpdated` only updates the gesture if the first pointer is m
 > Note: the difference between finishing and cancelling a gesture is that when cancelled the gesture must not perform the action it does when finished. In our case it is kicking the object.  
 > A gesture and a pointer can be cancelled by the system or using special API.
 
+And last, we need to reset some values when the gesture returns to `Idle` state. This is done by overriding `reset` method like so:
+
+```csharp
+// This method is called when gesture is reset when recognized or failed
+protected override void reset()
+{
+    base.reset();
+    primaryPointer = null;
+}
+```
+
 ## Now we need to return correct data
 Alright, we have a gesture which dispatches a few events during its lifecycle, but we also need some data from the gesture to be able to use it:
 1. 3D position of the point where the user pressed the cube,
 2. Current 3D position of the dragged pointer.
+
+To provide accurate data we will need a few things. First, we will need correct plane where we want to project pointers from screen. Add this code to the class:
+
+```csharp
+// 3D plane to project to
+private Plane plane;
+
+// Layer projection parameters
+private ProjectionParams projection;
+
+// The world coordinates of the point where the gesture started
+private Vector3 startPosition;
+```
+
+`projection` variable stores layer projection settings which we will use later to project pointer screen position into 3D world. Layers can have different projection parameters depending on Camera settings and whatnot, but generally if the first pointer comes from a certain layer, others will come from the same layer.
+
+Also update `pointersPressed` method to look like so:
+
+```csharp
+protected override void pointersPressed(IList<Pointer> pointers)
+{
+    if (State == GestureState.Idle)
+    {
+        primaryPointer = pointers[0];
+        projection = primaryPointer.GetPressData().Layer.GetProjectionParams(primaryPointer);
+        plane = new Plane(Vector3.up, transform.position);
+        startPosition = projection.ProjectTo(primaryPointer.Position, plane);
+
+        // Start the gesture
+        setState(GestureState.Began);
+    }
+}
+```
+
+Here we are setting `projection` and `plane` to use while the gesture is active.
+
+Now let's add public properties to return start, current positions and current force.
+
+```csharp
+public Vector3 StartPosition
+{
+    get 
+    {
+        switch (State)
+        {
+            case GestureState.Began:
+            case GestureState.Changed:
+            case GestureState.Ended:
+                return startPosition;
+            default:
+                return transform.position;
+        }
+    }
+}
+
+public Vector3 Position
+{
+    get
+    {
+        switch (State)
+        {
+            case GestureState.Began:
+            case GestureState.Changed:
+            case GestureState.Ended:
+                return projection.ProjectTo(primaryPointer.Position, plane);
+            default:
+                return transform.position;
+        }
+    }
+}
+
+public Vector3 Force
+{
+    get 
+    {
+        return Position - StartPosition;
+    }
+}
+```
+
+Notice how we need to check in what state the gesture currently is, because these values don't make sense when the gesture is not active. You can add the following code to your gesture to test that the properties actually work:
+
+```csharp
+protected override void onChanged()
+{
+    Debug.LogFormat("Start position: {0}, current position: {1}, force: {2}", StartPosition, Position, Force.magnitude);
+}
+```
 
 ## Let's add a script which controls the Box
 
