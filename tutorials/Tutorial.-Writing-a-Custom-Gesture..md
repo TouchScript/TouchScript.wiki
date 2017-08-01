@@ -438,5 +438,70 @@ private void releasedHandler(object sender, System.EventArgs e)
 Now go to Unity, press Play and try pulling and releasing the box.
 
 ## Let's add some visuals
+You are probably asking why we created `Pulled` event if we left `pulledHandler` empty anyway. Let's use this event to add a visual representation of a line between the Box and current pointer.
 
-TBC.
+First add an empty GameObject as a child to the Box and attach `LineRenderer` component to it. Set its parameters like so and attach a material (we used bright green in this tutorial).
+
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Writing-a-Custom-Gesture/linerenderer.png)
+
+Next, modify `Logic` script to update this `LineRenderer` when needed. Add a field, switch to the editor and drag newly created `LineRenderer` into it:
+
+```csharp
+public LineRenderer Line;
+```
+
+Add this line to `OnEnable` to hide the `LineRenderer`:
+
+```csharp
+private void OnEnable()
+{
+    ...
+    Line.enabled = false;
+}
+```
+
+Add this method to the class to update `LineRenderer`:
+
+```csharp
+// Update the line
+private void updateLine()
+{
+    Line.SetPosition(0, gesture.StartPosition);
+    Line.SetPosition(1, gesture.Position);
+}
+```
+
+And finally update the following methods:
+
+```csharp
+// Switch to manual mode
+private void takeObject()
+{
+    body.isKinematic = true;
+    Line.enabled = true;
+    updateLine();
+}
+
+// Switch to automatic mode
+private void releaseObject()
+{
+    body.isKinematic = false;
+    Line.enabled = false;
+}
+
+private void pulledHandler(object sender, System.EventArgs e)
+{
+    updateLine();
+}
+```
+
+Now switch to Unity and try pulling the Box again. You should see the line from the Box to the pointer.
+
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Writing-a-Custom-Gesture/linerenderer.png)
+
+## Where to go from here
+Now you know how to create custom gestures. From here you should go and read the code to find out how built-in gestures and custom inspectors for them are implemented. We suggest you start from the following scripts:
+
+* [PressGesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/PressGesture.cs)
+* [TapGesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Scripts/Gestures/TapGesture.cs)
+* [Custom inspector for TapGesture](https://github.com/TouchScript/TouchScript/blob/master/Source/Assets/TouchScript/Editor/Gestures/TapGestureEditor.cs)
