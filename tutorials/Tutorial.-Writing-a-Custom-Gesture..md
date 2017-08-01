@@ -497,7 +497,7 @@ private void pulledHandler(object sender, System.EventArgs e)
 
 Now switch to Unity and try pulling the Box again. You should see the line from the Box to the pointer.
 
-![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Writing-a-Custom-Gesture/linerenderer.png)
+![](https://raw.github.com/wiki/TouchScript/TouchScript/tutorials/images/Writing-a-Custom-Gesture/final.png)
 
 ## Where to go from here
 Now you know how to create custom gestures. From here you should go and read the code to find out how built-in gestures and custom inspectors for them are implemented. We suggest you start from the following scripts:
