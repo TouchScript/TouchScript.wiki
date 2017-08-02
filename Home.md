@@ -47,6 +47,7 @@ TouchScript comes with many examples in `TouchScript/Examples` folder. Open `Exa
 - [Some info on how TouchScript works internally.](https://github.com/TouchScript/TouchScript/wiki/Main-Ideas-Behind-TouchScript)
 - [How to affect which objects can be touched.](https://github.com/TouchScript/TouchScript/wiki/Modifying-Hits)
 - [How to change touch coordinates from an input device.](https://github.com/TouchScript/TouchScript/wiki/Remapping-Coordinates-From-an-Input-Source)
+- [How to write a custom Gesture.](https://github.com/TouchScript/TouchScript/wiki/Tutorial.-Writing-a-Custom-Gesture.)
 - [How you can help.](https://github.com/TouchScript/TouchScript/wiki/How-to-Contribute)
 
 ## Need help?
