@@ -19,6 +19,7 @@
 * [Modifying Hits](Modifying-Hits)
 * [Changing Touch Coords](Remapping-Coordinates-From-an-Input-Source)
 * [Writing Custom Gestures](Writing-a-Custom-Gesture)
+* [Writing an Input Source](Writing-an-Input-Source)
   
 **Contributing**  
 * [How to Contribute](How-to-Contribute)
