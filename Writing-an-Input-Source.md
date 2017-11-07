@@ -199,3 +199,346 @@ public override void INTERNAL_DiscardPointer(Pointer pointer)
 ## Moving pointers
 
 Now our Input Source can handle adding and removing pointers from the device. Let's add some code to handle moving pointers.
+```csharp
+private void pointerMovedHandler(object sender, DeviceProxyEventArgs e) 
+{
+    Debug.LogFormat("Pointer {0} moved to {1}.", e.Id, e.Position);
+    lock (this)
+    {
+        TouchPointer touch;
+        if (!deviceIdToTouch.TryGetValue(e.Id, out touch)) return;
+
+        touch.Position = remapCoordinates(new Vector2(e.Position.x / Width * screenWidth, e.Position.y / Height * screenHeight));
+        updatePointer(touch);
+    }
+}
+```
+
+## Cancelling pointers
+
+TouchScript can cancel pointers either for its internal uses or by request from user with specific API. This means that the pointer is removed from the system. But sometimes it might be required to immediately add a copy of this pointer back. This is why it is important to provide an implementation of `bool CancelPointer(Pointer pointer, bool shouldReturn)` method in an Input Source.
+
+```csharp
+public override bool CancelPointer(Pointer pointer, bool shouldReturn)
+{
+    base.CancelPointer(pointer, shouldReturn);
+
+    lock (this)
+    {
+        int id = -1;
+        foreach (var touchPoint in deviceIdToTouch)
+        {
+            if (touchPoint.Value.Id == pointer.Id)
+            {
+                id = touchPoint.Key;
+                break;
+            }
+        }
+        if (id > -1)
+        {
+            cancelPointer(pointer);
+            if (shouldReturn)
+                deviceIdToTouch[id] = internalReturnTouch(pointer as TouchPointer);
+            else
+                deviceIdToTouch.Remove(id);
+            return true;
+        }
+        return false;
+    }
+}
+
+private TouchPointer internalReturnTouch(TouchPointer pointer)
+{
+    // Get a pointer from the pool
+    var newPointer = touchPool.Get();
+    // Copy data from the old pointer
+    newPointer.CopyFrom(pointer);
+    // Set its buttons as "button one pressed this frame"
+    pointer.Buttons |= Pointer.PointerButtonState.FirstButtonDown | Pointer.PointerButtonState.FirstButtonPressed;
+    // Set flags
+    newPointer.Flags |= Pointer.FLAG_RETURNED;
+    // Add the pointer to the system
+    addPointer(newPointer);
+    // Press the pointer
+    pressPointer(newPointer);
+    return newPointer;
+}
+```
+`Pointer.FLAG_RETURNED` is also very important and gestures like Tap Gesture will not work if it is not set up correctly.
+
+## Post Scriptum
+
+At this point we have a working Input Source which should work nicely with TouchScript.
+
+Here's the final source code.
+```csharp
+using TouchScript.InputSources;
+using TouchScript.Pointers;
+using MyDevice;
+using UnityEngine;
+using TouchScript.Utils;
+using System.Collections.Generic;
+
+namespace TouchScript.Tests.IS
+{
+    public class MyInputSource : InputSource 
+    {
+
+        // Device touch area width in meters
+        public float Width = 1;
+        // Device touch area height in meters
+        public float Height = 1;
+
+        // Pool to reuse TouchPointers
+        private ObjectPool<TouchPointer> touchPool;
+        // Map from device touch id to TouchScript pointer
+        private Dictionary<int, TouchPointer> deviceIdToTouch = new Dictionary<int, TouchPointer>(10);
+
+        public MyInputSource()
+        {
+            touchPool = new ObjectPool<TouchPointer>(10, () => new TouchPointer(this), null, resetPointer);
+        }
+
+        // Cancels the pointer from the system and optionally returns it at the same position
+        public override bool CancelPointer(Pointer pointer, bool shouldReturn)
+        {
+            base.CancelPointer(pointer, shouldReturn);
+
+            lock (this)
+            {
+                int id = -1;
+                foreach (var touchPoint in deviceIdToTouch)
+                {
+                    if (touchPoint.Value.Id == pointer.Id)
+                    {
+                        id = touchPoint.Key;
+                        break;
+                    }
+                }
+                if (id > -1)
+                {
+                    cancelPointer(pointer);
+                    if (shouldReturn)
+                        deviceIdToTouch[id] = internalReturnTouch(pointer as TouchPointer);
+                    else
+                        deviceIdToTouch.Remove(id);
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        // Called by TouchScript when the pointer is no longer needed
+        public override void INTERNAL_DiscardPointer(Pointer pointer)
+        {
+            touchPool.Release(pointer as TouchPointer);
+        }
+
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+
+            // Subscribe to DeviceProxy events
+            var device = DeviceProxy.Instance;
+            if (device != null)
+            {
+                device.PointerPressed += pointerPressedHandler;
+                device.PointerMoved += pointerMovedHandler;
+                device.PointerReleased += pointerReleasedHandler;
+            }
+        }
+
+        protected override void OnDisable()
+        {
+            // Unsubscribe from DeviceProxy events
+            var device = DeviceProxy.Instance;
+            if (device != null)
+            {
+                device.PointerPressed -= pointerPressedHandler;
+                device.PointerMoved -= pointerMovedHandler;
+                device.PointerReleased -= pointerReleasedHandler;
+            }
+
+            base.OnDisable();
+        }
+
+        // Resets pointer before putting it in the pool
+        private void resetPointer(Pointer p)
+        {
+            p.INTERNAL_Reset();
+        }
+
+        // Adds a pointer into the system
+        private TouchPointer internalAddTouch(Vector2 position)
+        {
+            // Get a pointer from the pool
+            var pointer = touchPool.Get();
+            // Set its (remapped) position
+            pointer.Position = remapCoordinates(position);
+            // Set its buttons as "button one pressed this frame"
+            pointer.Buttons |= Pointer.PointerButtonState.FirstButtonDown | Pointer.PointerButtonState.FirstButtonPressed;
+            // Add the pointer to the system
+            addPointer(pointer);
+            // Press the pointer
+            pressPointer(pointer);
+            return pointer;
+        }
+
+        // Returns a copy of a cancelled pointer
+        private TouchPointer internalReturnTouch(TouchPointer pointer)
+        {
+            // Get a pointer from the pool
+            var newPointer = touchPool.Get();
+            // Copy data from the old pointer
+            newPointer.CopyFrom(pointer);
+            // Set its buttons as "button one pressed this frame"
+            pointer.Buttons |= Pointer.PointerButtonState.FirstButtonDown | Pointer.PointerButtonState.FirstButtonPressed;
+            // Set flags
+            newPointer.Flags |= Pointer.FLAG_RETURNED;
+            // Add the pointer to the system
+            addPointer(newPointer);
+            // Press the pointer
+            pressPointer(newPointer);
+            return newPointer;
+        }
+
+        // Removes a pointer from the system
+        private TouchPointer internalRemoveTouch(int id)
+        {
+            TouchPointer pointer;
+            // Check if we have a pointer with such id
+            if (!deviceIdToTouch.TryGetValue(id, out pointer)) return null;
+
+            releasePointer(pointer);
+            removePointer(pointer);
+            return pointer;
+        }
+
+        private void pointerPressedHandler(object sender, DeviceProxyEventArgs e) 
+        {
+            Debug.LogFormat("Pointer {0} added at {1}.", e.Id, e.Position);
+            lock (this)
+            {
+                deviceIdToTouch.Add(e.Id, internalAddTouch(new Vector2(e.Position.x / Width * screenWidth, e.Position.y / Height * screenHeight)));
+            }
+        }
+
+        private void pointerMovedHandler(object sender, DeviceProxyEventArgs e) 
+        {
+            Debug.LogFormat("Pointer {0} moved to {1}.", e.Id, e.Position);
+            lock (this)
+            {
+                TouchPointer touch;
+                if (!deviceIdToTouch.TryGetValue(e.Id, out touch)) return;
+
+                // Update to new position
+                touch.Position = remapCoordinates(new Vector2(e.Position.x / Width * screenWidth, e.Position.y / Height * screenHeight));
+                updatePointer(touch);
+            }
+        }
+
+        private void pointerReleasedHandler(object sender, DeviceProxyEventArgs e) 
+        {
+            Debug.LogFormat("Pointer {0} removed.", e.Id);
+            lock (this)
+            {
+                internalRemoveTouch(e.Id);
+                deviceIdToTouch.Remove(e.Id);
+            }
+        }
+    }
+}
+```
+
+And `DeviceProxy` source code for testing.
+```csharp
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System.Timers;
+using System;
+
+namespace MyDevice
+{
+    public class DeviceProxy 
+    {
+
+        const float UPDATE_INTERVAL = 10f;
+        const float CREATE_INTERVAL = 2000f;
+        const int MAX_POINTERS = 10;
+        const float WIDTH_IN_M = 4f;
+        const float HEIGHT_IN_M = 3f;
+        const float MOVEMENT_SPEED = 0.3f; // m/sec
+
+        public static DeviceProxy Instance
+        {
+            get 
+            {
+                if (instance == null)
+                {
+                    instance = new DeviceProxy();
+                }
+                return instance;
+            }
+        }
+
+        public event EventHandler<DeviceProxyEventArgs> PointerPressed;
+        public event EventHandler<DeviceProxyEventArgs> PointerMoved;
+        public event EventHandler<DeviceProxyEventArgs> PointerReleased;
+
+        private static DeviceProxy instance;
+
+        private Timer updateTimer, createTimer;
+        private Dictionary<int, Vector2> pointers = new Dictionary<int, Vector2>(MAX_POINTERS);
+        private System.Random rnd;
+        private float speed = MOVEMENT_SPEED * UPDATE_INTERVAL / 1000f;
+        private int pointerId = 0;
+
+        public DeviceProxy()
+        {
+            rnd = new System.Random();
+            createTimer = new Timer(CREATE_INTERVAL);
+            createTimer.Start();
+            createTimer.Elapsed += (sender, e) => 
+            {
+                addPointer();
+            };
+
+            updateTimer = new Timer(UPDATE_INTERVAL);
+            updateTimer.Start();
+            updateTimer.Elapsed += (sender, e) => 
+            {
+                var keys = new List<int>(pointers.Keys);
+                foreach (var id in keys)
+                {
+                    var pos = pointers[id];
+                    pos += new Vector2((float)(rnd.NextDouble()) - 0.5f, (float)(rnd.NextDouble()) - 0.5f).normalized * speed;
+                    pointers[id] = pos;
+                    if (PointerMoved != null) PointerMoved(this, new DeviceProxyEventArgs(){Id = id, Position = pos});
+                }
+            };
+        }
+
+        private void addPointer()
+        {
+            var toRemove = pointerId - MAX_POINTERS;
+            if (toRemove >= 0)
+            {
+                pointers.Remove(toRemove);
+                if (PointerReleased != null) PointerReleased(this, new DeviceProxyEventArgs(){Id = toRemove});
+            }
+
+            var pos = new Vector2((float)(WIDTH_IN_M * rnd.NextDouble()), (float)(HEIGHT_IN_M * rnd.NextDouble()));
+            pointers.Add(pointerId, pos);
+            if (PointerPressed != null) PointerPressed(this, new DeviceProxyEventArgs(){Id = pointerId, Position = pos});
+            pointerId++;
+        }
+    }
+
+    public class DeviceProxyEventArgs : EventArgs
+    {
+        public int Id;
+        public Vector2 Position;
+    }
+}
+```
